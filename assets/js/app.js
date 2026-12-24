@@ -623,6 +623,22 @@
     }
   }
 
+  function clearMessage({ focus = false, keepSuccess = false } = {}) {
+    phraseInput.value = '';
+    save();
+    if (keepSuccess) {
+      // Le bouton garde quelques instants son état "Demandé avec amour !".
+      phraseCount.textContent = `0/${MAX_PHRASE}`;
+      clearPhrase.hidden = true;
+      autoGrowPhrase();
+      shareBtn.disabled = true;
+      return;
+    }
+    clearSuccessState();
+    refreshPhraseUI();
+    if (focus) phraseInput.focus();
+  }
+
   /* ------------------------------------------------------------------------
      Au hasard
      ------------------------------------------------------------------------ */
@@ -674,14 +690,16 @@
     window.clearTimeout(successTimer);
     shareBtn.classList.remove('is-busy');
     shareBtn.classList.add('is-success');
-    shareBtn.disabled = false;
+    shareBtn.disabled = true;
     shareBtnText.textContent = 'Demandé avec amour !';
+    // Le message est effacé pour la commande suivante.
+    clearMessage({ keepSuccess: true });
     showToast("C'est demandé avec amour.");
 
     successTimer = window.setTimeout(() => {
       shareBtn.classList.remove('is-success');
       refreshPhraseUI();
-    }, 3400);
+    }, 3600);
   }
 
   /* ------------------------------------------------------------------------
@@ -1100,9 +1118,8 @@
     shareModal.hidden = true;
     document.body.classList.remove('modal-open');
     document.removeEventListener('keydown', onModalKeydown);
-    if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === 'function') {
-      lastFocusedBeforeModal.focus();
-    }
+    const focusTarget = shareBtn.disabled ? phraseInput : lastFocusedBeforeModal || shareBtn;
+    if (focusTarget && typeof focusTarget.focus === 'function') focusTarget.focus();
   }
 
   function onModalKeydown(event) {
@@ -1157,17 +1174,15 @@
 
     clearPhrase.addEventListener('click', () => {
       if (!phraseInput.value) return;
-      phraseInput.value = '';
-      clearSuccessState();
-      refreshPhraseUI();
-      save();
-      phraseInput.focus();
+      clearMessage({ focus: true });
     });
 
     modalClose.addEventListener('click', closeShareModal);
     $$('[data-close-modal]', shareModal).forEach((el) => el.addEventListener('click', closeShareModal));
     nativeShareBtn.addEventListener('click', shareFromModal);
     downloadCard.addEventListener('click', () => {
+      // La carte est déjà générée : on vide le message pour la commande suivante.
+      clearMessage();
       window.setTimeout(() => showToast('Image téléchargée.', 2200), 250);
     });
   }

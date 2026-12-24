@@ -716,6 +716,7 @@ button {
 .share-btn.is-success {
   background: var(--green);
   color: #FFF9F1;
+  cursor: default;
 }
 
 .share-btn.is-success .share-btn__send {
