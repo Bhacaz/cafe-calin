@@ -4,7 +4,8 @@ Page statique et minimaliste pour composer un café avec trois roulettes, voir l
 
 ## Ouvrir la page
 
-- **Le plus simple** : ouvrir `index.html` dans un navigateur (double-clic). Les polices et les illustrations sont embarquées pour que tout fonctionne aussi hors ligne, sans serveur.
+- **En ligne (GitHub Pages)** : https://bhacaz.github.io/cafe-calin/
+- **Le plus simple en local** : ouvrir `index.html` dans un navigateur (double-clic). Les polices et les illustrations sont embarquées pour que tout fonctionne aussi hors ligne, sans serveur.
 - **Ou avec un petit serveur local** :
 
   ```bash
