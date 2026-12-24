@@ -1,0 +1,58 @@
+# Café Câlin
+
+Page statique et minimaliste pour composer un café avec trois roulettes, voir l'illustration correspondre aux choix, écrire un mot avec amour et l'envoyer sous forme de carte illustrée.
+
+## Ouvrir la page
+
+- **Le plus simple** : ouvrir `index.html` dans un navigateur (double-clic). Les polices et les illustrations sont embarquées pour que tout fonctionne aussi hors ligne, sans serveur.
+- **Ou avec un petit serveur local** :
+
+  ```bash
+  cd cafe-calin
+  python3 -m http.server 8000
+  # puis http://localhost:8000
+  ```
+
+- **En ligne** : déposer le dossier tel quel sur n'importe quel hébergement statique (Netlify, GitHub Pages, Vercel, etc.). Le partage natif vers les applications du téléphone (WhatsApp, Messages, Instagram…) nécessite HTTPS.
+
+## Utilisation
+
+1. Faire tourner les roulettes : glisser, molette, flèches, clavier (↑ / ↓) ou clic sur l'option voisine. Le bouton « Au hasard » tire une combinaison.
+2. L'illustration, le nom de la recette et le thème de la page se mettent à jour en direct (8 combinaisons : chaud/glacé × cœur/feuille × canne de bonbons à la menthe de Noël/vanille). L'univers suit la roulette **Saveurs** : **Canne de bonbons à la menthe de Noël → Noël menthe & canne de bonbons** (thème vert sapin et rose peppermint, sapins enneigés, guirlande et candy canes), **Vanille → Maison vanille** (thème crème et caramel, orchidées et macarons).
+3. Écrire un mot avec amour (140 caractères max) : le bouton « Demander avec amour » se débloque.
+4. Appuyer sur « Demander avec amour » :
+   - sur téléphone avec partage de fichiers pris en charge, la feuille de partage native s'ouvre avec la carte en JPEG (1080 × 1350) ;
+   - sinon, une fenêtre minimaliste propose de télécharger l'image (ou de l'envoyer avec amour si le partage natif est disponible).
+
+La combinaison et le mot sont mémorisés dans le navigateur (`localStorage`).
+
+## Structure
+
+```
+cafe-calin/
+├── index.html                  Page (structure minimale)
+├── assets/
+│   ├── css/styles.css          Styles + polices intégrées
+│   ├── js/app.js               Roulettes, aperçu, carte Canvas, partage
+│   ├── favicon.svg
+│   ├── coffee-data.js          Illustrations embarquées (généré, pour file://)
+│   ├── fonts/                  Polices source (Fraunces, DM Sans)
+│   └── images/coffee/          8 illustrations SVG « cozy game »
+└── tools/
+    └── build-scenes.mjs        Générateur des 8 illustrations SVG
+```
+
+## Personnaliser
+
+- **Textes visibles** : `index.html` (titre, placeholder, Bouton « Demander avec amour », modale).
+- **Noms des recettes** : objet `RECIPE_NAMES` dans `assets/js/app.js`.
+- **Couleurs et espacements** : variables `:root` (thème Canne de bonbons à la menthe de Noël) et `html[data-theme="vanilla"]` (thème Vanille) en haut de `assets/css/styles.css`.
+- **Illustrations** : modifier `tools/build-scenes.mjs` puis relancer :
+
+  ```bash
+  node tools/build-scenes.mjs
+  ```
+
+  La commande régénère les 8 SVG dans `assets/images/coffee/` ainsi que `assets/coffee-data.js` (nécessaire pour la carte de partage quand la page est ouverte en `file://`).
+
+- **Carte partagée** : constante `CARD` et fonction `drawShareCard` dans `assets/js/app.js` (format 1080 × 1350, JPEG).

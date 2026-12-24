@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="mint">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F2F7F3">
+  <meta name="description" content="Compose ton café avec trois roulettes, écris un mot avec amour et demande-le-moi.">
+  <meta property="og:title" content="Café Câlin">
+  <meta property="og:description" content="Trois roulettes, une illustration, un mot avec amour.">
+  <meta property="og:type" content="website">
+  <title>Café Câlin</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#builder">Aller au composeur</a>
+
+  <!-- Icônes -->
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-chevron" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/>
+    </symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3.5 7h2.8c4.6 0 6.6 10 11.2 10h3m0 0-2.7-2.8M20.5 17l-2.7 2.8M3.5 17h2.8c1.5 0 2.8-1.1 3.9-2.6m3.4-4.8C14.7 8.1 16 7 17.5 7h3m0 0-2.7-2.8M20.5 7l-2.7 2.8"/>
+    </symbol>
+    <symbol id="i-send" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M20.5 3.5 3.6 10.2l6 2.7 2.7 6 8.2-15.4ZM9.6 12.9l4.6-4.4"/>
+    </symbol>
+    <symbol id="i-download" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11.5m0 0 4.2-4.2M12 15.5l-4.2-4.2M5 19.5h14"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m6 6 12 12M18 6 6 18"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.4 4.4L19 6.8"/>
+    </symbol>
+  </svg>
+
+  <!-- Fond calme qui respire -->
+  <div class="ambient" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Café Câlin">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48">
+          <circle cx="24" cy="24" r="23" fill="#2D211B"/>
+          <path d="M14.5 22.5h17v5.8a7.6 7.6 0 0 1-7.6 7.6h-1.8a7.6 7.6 0 0 1-7.6-7.6v-5.8Z" fill="#FFF9F1"/>
+          <path d="M31.5 24.2h2.4a4.3 4.3 0 0 1 0 8.6h-2.6" fill="none" stroke="#FFF9F1" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M11 37.6h26" fill="none" stroke="#FFF9F1" stroke-width="2.2" stroke-linecap="round" opacity=".6"/>
+          <path d="M24 14.6c-2.3-2.9-6.1-.9-5 2.2.6 1.6 2.9 3.1 5 4.5 2.1-1.4 4.4-2.9 5-4.5 1.1-3.1-2.7-5.1-5-2.2Z" fill="#E08A6C"/>
+        </svg>
+      </span>
+      <span class="brand__name">Café Câlin</span>
+    </a>
+  </header>
+
+  <main class="app" id="top">
+    <h1 class="sr-only">Café Câlin</h1>
+
+    <section class="builder" id="builder" aria-label="Composer mon café">
+      <div class="builder__bar">
+        <button class="shuffle" id="randomBtn" type="button" aria-label="Tirer une combinaison au hasard">
+          <svg class="icon" aria-hidden="true"><use href="#i-shuffle"/></svg>
+          <span class="shuffle__label">Au hasard</span>
+        </button>
+      </div>
+
+      <div class="wheels" id="wheels">
+        <div class="wheel" data-wheel="temp">
+          <div class="wheel__label" id="wheelLabelTemp">Température</div>
+          <div class="wheel__stage">
+            <div class="wheel__window">
+              <span class="wheel__band" aria-hidden="true"></span>
+              <div class="wheel__viewport" tabindex="0" role="group" aria-labelledby="wheelLabelTemp"></div>
+            </div>
+            <div class="wheel__navs">
+              <button class="wheel__nav" type="button" data-dir="-1" aria-label="Température précédente"><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+              <button class="wheel__nav" type="button" data-dir="1" aria-label="Température suivante"><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="wheel" data-wheel="art">
+          <div class="wheel__label" id="wheelLabelArt">Dessin</div>
+          <div class="wheel__stage">
+            <div class="wheel__window">
+              <span class="wheel__band" aria-hidden="true"></span>
+              <div class="wheel__viewport" tabindex="0" role="group" aria-labelledby="wheelLabelArt"></div>
+            </div>
+            <div class="wheel__navs">
+              <button class="wheel__nav" type="button" data-dir="-1" aria-label="Dessin précédent"><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+              <button class="wheel__nav" type="button" data-dir="1" aria-label="Dessin suivant"><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="wheel" data-wheel="cream">
+          <div class="wheel__label" id="wheelLabelCream">Saveurs</div>
+          <div class="wheel__stage">
+            <div class="wheel__window">
+              <span class="wheel__band" aria-hidden="true"></span>
+              <div class="wheel__viewport" tabindex="0" role="group" aria-labelledby="wheelLabelCream"></div>
+            </div>
+            <div class="wheel__navs">
+              <button class="wheel__nav" type="button" data-dir="-1" aria-label="Saveurs précédentes"><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+              <button class="wheel__nav" type="button" data-dir="1" aria-label="Saveurs suivantes"><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="sr-only" id="wheelLive" aria-live="polite">Chaud · Cœur · Canne de bonbons à la menthe de Noël</p>
+
+      <figure class="preview">
+        <div class="preview__frame">
+          <img class="preview__img is-active" id="creationImgA" src="assets/images/coffee/hot-heart-mint.svg" alt="Illustration d'un café chaud avec un dessin de cœur sur la mousse, une canne de bonbons à la menthe de Noël, dans un décor de Noël." width="1000" height="1000" decoding="async" fetchpriority="high">
+          <img class="preview__img" id="creationImgB" alt="" width="1000" height="1000" decoding="async" aria-hidden="true">
+        </div>
+        <figcaption class="preview__caption">
+          <h2 id="comboName">Cœur de Noël</h2>
+        </figcaption>
+      </figure>
+
+      <div class="compose" id="compose">
+        <div class="field" id="phraseField">
+          <textarea id="phrase" name="phrase" rows="2" maxlength="140" placeholder="Écris un mot avec amour…" autocomplete="off" spellcheck="true" aria-label="Ton mot avec amour"></textarea>
+          <span class="field__count" id="phraseCount" aria-hidden="true">0/140</span>
+        </div>
+        <button class="share-btn" id="shareBtn" type="button" disabled>
+          <span id="shareBtnText">Demander avec amour</span>
+          <svg class="icon share-btn__send" aria-hidden="true"><use href="#i-send"/></svg>
+          <svg class="icon share-btn__check" aria-hidden="true"><use href="#i-check"/></svg>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Repli quand le partage natif n'est pas disponible -->
+  <div class="modal" id="shareModal" hidden>
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal__close" id="modalClose" type="button" aria-label="Fermer">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+      <h2 id="modalTitle">Ta carte est prête.</h2>
+      <div class="modal__preview">
+        <img id="sharePreview" alt="Aperçu de ta carte" width="1080" height="1350">
+      </div>
+      <div class="modal__actions">
+        <button class="btn btn--dark" id="nativeShareBtn" type="button" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>
+          Envoyer avec amour
+        </button>
+        <a class="btn btn--light" id="downloadCard" href="#" download="demande-cafe-calin.jpg">
+          <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+          Télécharger l'image
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript">Active JavaScript pour composer et demander ton café.</div>
+  </noscript>
+
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>
