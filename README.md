@@ -21,7 +21,7 @@ Page statique et minimaliste pour composer un café avec trois roulettes, voir l
 
 1. Faire tourner les roulettes : glisser, molette, flèches, clavier (↑ / ↓) ou clic sur l'option voisine. Le bouton « Au hasard » tire une combinaison.
 2. L'illustration, le nom de la recette et le thème de la page se mettent à jour en direct (8 combinaisons : chaud/glacé × cœur/feuille × canne de bonbons à la menthe de Noël/vanille). L'univers suit la roulette **Saveurs** : **Canne de bonbons à la menthe de Noël → Noël menthe & canne de bonbons** (thème vert sapin et rose peppermint, sapins enneigés, guirlande et candy canes), **Vanille → Maison vanille** (thème crème et caramel, orchidées et macarons).
-3. Écrire un mot avec amour (140 caractères max) : le bouton « Demander avec amour » se débloque.
+3. Écrire un mot avec amour (140 caractères max) : le bouton « Demander avec amour » se débloque. Le bouton « Effacer » dans le champ vide le message pour repartir sur une nouvelle commande.
 4. Appuyer sur « Demander avec amour » :
    - sur téléphone avec partage de fichiers pris en charge, la feuille de partage native s'ouvre avec la carte en JPEG (1080 × 1350) ;
    - sinon, une fenêtre minimaliste propose de télécharger l'image (ou de l'envoyer avec amour si le partage natif est disponible).

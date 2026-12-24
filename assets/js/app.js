@@ -165,6 +165,7 @@
   const previewCaption = $('.preview__caption');
   const comboName = $('#comboName');
   const phraseCount = $('#phraseCount');
+  const clearPhrase = $('#clearPhrase');
   const shareBtn = $('#shareBtn');
   const shareBtnText = $('#shareBtnText');
   const shareModal = $('#shareModal');
@@ -594,6 +595,7 @@
     const valid = trimmed.length >= 2;
 
     phraseCount.textContent = `${length}/${MAX_PHRASE}`;
+    clearPhrase.hidden = length === 0;
 
     autoGrowPhrase();
     refreshShareButton();
@@ -1152,6 +1154,15 @@
     });
 
     shareBtn.addEventListener('click', handleShareClick);
+
+    clearPhrase.addEventListener('click', () => {
+      if (!phraseInput.value) return;
+      phraseInput.value = '';
+      clearSuccessState();
+      refreshPhraseUI();
+      save();
+      phraseInput.focus();
+    });
 
     modalClose.addEventListener('click', closeShareModal);
     $$('[data-close-modal]', shareModal).forEach((el) => el.addEventListener('click', closeShareModal));

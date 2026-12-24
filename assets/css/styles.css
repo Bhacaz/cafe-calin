@@ -587,7 +587,7 @@ button {
   width: 100%;
   min-height: 86px;
   margin: 0;
-  padding: 15px 18px 30px;
+  padding: 15px 18px 36px;
   border: 0;
   outline: none;
   background: transparent;
@@ -615,6 +615,42 @@ button {
   line-height: 1;
   font-variant-numeric: tabular-nums;
   pointer-events: none;
+}
+
+.field__clear {
+  position: absolute;
+  left: 8px;
+  bottom: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 30px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.field__clear .icon {
+  width: 12px;
+  height: 12px;
+}
+
+.field__clear:hover {
+  background: var(--soft);
+  color: var(--ink);
+}
+
+.field__clear:active {
+  transform: scale(0.96);
 }
 
 .share-btn {
@@ -1018,8 +1054,8 @@ button {
   }
 
   .field textarea {
-    min-height: 70px;
-    padding: 11px 14px 24px;
+    min-height: 78px;
+    padding: 11px 14px 32px;
     font-size: 0.94rem;
   }
 
@@ -1027,6 +1063,12 @@ button {
     right: 12px;
     bottom: 8px;
     font-size: 0.66rem;
+  }
+
+  .field__clear {
+    left: 5px;
+    bottom: 3px;
+    padding: 8px 8px;
   }
 
   .share-btn {

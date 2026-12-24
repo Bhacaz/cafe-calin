@@ -131,6 +131,10 @@
       <div class="compose" id="compose">
         <div class="field" id="phraseField">
           <textarea id="phrase" name="phrase" rows="2" maxlength="140" placeholder="Écris un mot avec amour…" autocomplete="off" spellcheck="true" aria-label="Ton mot avec amour"></textarea>
+          <button class="field__clear" id="clearPhrase" type="button" aria-label="Effacer le message" hidden>
+            <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+            Effacer
+          </button>
           <span class="field__count" id="phraseCount" aria-hidden="true">0/140</span>
         </div>
         <button class="share-btn" id="shareBtn" type="button" disabled>
