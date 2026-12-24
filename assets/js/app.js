@@ -1161,6 +1161,14 @@
     });
   }
 
+  function registerServiceWorker() {
+    if (!('serviceWorker' in navigator)) return;
+    if (!/^https?:$/.test(window.location.protocol)) return;
+    navigator.serviceWorker.register('sw.js', { scope: './' }).catch((error) => {
+      console.warn('Service worker non enregistré :', error);
+    });
+  }
+
   function init() {
     restore();
     phraseInput = $('#phrase');
@@ -1188,6 +1196,9 @@
         });
       });
     }
+
+    if (document.readyState === 'complete') registerServiceWorker();
+    else window.addEventListener('load', registerServiceWorker, { once: true });
   }
 
   if (document.readyState === 'loading') {
