@@ -48,6 +48,9 @@
   const IMAGE_BASE = 'assets/images/coffee/';
   const IMAGE_EXT = '.svg';
   const STORAGE_KEY = 'cafe-calin-v3';
+  const WEATHER_KEY = 'cafe-calin-weather';
+  const WEATHER_URL =
+    'https://api.open-meteo.com/v1/forecast?latitude=46.0497&longitude=-73.7167&current=temperature_2m&timezone=America%2FToronto';
   const MAX_PHRASE = 140;
   const WHEEL = { itemHeight: 56, repeats: 11, centerCopy: 5 };
   const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -159,6 +162,7 @@
      Références DOM
      ------------------------------------------------------------------------ */
   const randomBtn = $('#randomBtn');
+  const weatherTemp = $('#weatherTemp');
   const wheelLive = $('#wheelLive');
   const creationImgA = $('#creationImgA');
   const creationImgB = $('#creationImgB');
@@ -674,6 +678,42 @@
 
     renderCombo();
     save();
+  }
+
+  /* ------------------------------------------------------------------------
+     Température actuelle à Rawdon
+     ------------------------------------------------------------------------ */
+  function showWeatherTemp(value) {
+    if (typeof value !== 'number' || !Number.isFinite(value)) return;
+    weatherTemp.textContent = `${Math.round(value)} °C`;
+  }
+
+  function readCachedWeather() {
+    try {
+      const cached = JSON.parse(localStorage.getItem(WEATHER_KEY) || 'null');
+      if (cached && typeof cached.temp === 'number') showWeatherTemp(cached.temp);
+    } catch (error) {
+      /* cache illisible : on garde le tiret */
+    }
+  }
+
+  async function loadWeather() {
+    readCachedWeather();
+    try {
+      const response = await fetch(WEATHER_URL);
+      if (!response.ok) throw new Error('Météo indisponible');
+      const data = await response.json();
+      const temp = data && data.current ? data.current.temperature_2m : null;
+      if (typeof temp !== 'number' || !Number.isFinite(temp)) throw new Error('Température indisponible');
+      showWeatherTemp(temp);
+      try {
+        localStorage.setItem(WEATHER_KEY, JSON.stringify({ temp, at: Date.now() }));
+      } catch (error) {
+        /* stockage indisponible : l'affichage reste correct */
+      }
+    } catch (error) {
+      /* hors ligne : la dernière température connue reste affichée */
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -1208,6 +1248,7 @@
     bindUI();
     refreshPhraseUI();
     renderCombo();
+    loadWeather();
 
     if ('requestIdleCallback' in window) {
       window.requestIdleCallback(preloadImages, { timeout: 2200 });

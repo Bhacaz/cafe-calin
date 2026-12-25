@@ -254,9 +254,32 @@ button {
 .builder__bar {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: space-between;
   gap: 12px;
   padding: 0 2px;
+}
+
+.weather {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 0 -10px;
+  padding: 7px 10px;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.weather .icon {
+  width: 15px;
+  height: 15px;
+}
+
+.weather__temp {
+  color: var(--ink);
 }
 
 .shuffle {
@@ -946,13 +969,22 @@ button {
     gap: 6px;
   }
 
+  .weather,
   .shuffle {
-    margin: 0 -6px 0 0;
     padding: 4px 6px;
     gap: 5px;
     font-size: 0.76rem;
   }
 
+  .weather {
+    margin: 0 0 0 -6px;
+  }
+
+  .shuffle {
+    margin: 0 -6px 0 0;
+  }
+
+  .weather .icon,
   .shuffle .icon {
     width: 13px;
     height: 13px;

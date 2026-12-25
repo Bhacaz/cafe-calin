@@ -41,6 +41,10 @@
     <symbol id="i-check" viewBox="0 0 24 24">
       <path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.4 4.4L19 6.8"/>
     </symbol>
+    <symbol id="i-thermometer" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M14 14.8V5.5a2 2 0 1 0-4 0v9.3a4 4 0 1 0 4 0Z"/>
+      <path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M12 9v6.2"/>
+    </symbol>
   </svg>
 
   <!-- Fond calme qui respire -->
@@ -66,6 +70,11 @@
 
     <section class="builder" id="builder" aria-label="Composer mon café">
       <div class="builder__bar">
+        <p class="weather" id="weather" aria-label="Température actuelle à Rawdon">
+          <svg class="icon" aria-hidden="true"><use href="#i-thermometer"/></svg>
+          <span class="weather__label">Rawdon</span>
+          <span class="weather__temp" id="weatherTemp" aria-live="polite">— °C</span>
+        </p>
         <button class="shuffle" id="randomBtn" type="button" aria-label="Tirer une combinaison au hasard">
           <svg class="icon" aria-hidden="true"><use href="#i-shuffle"/></svg>
           <span class="shuffle__label">Au hasard</span>
