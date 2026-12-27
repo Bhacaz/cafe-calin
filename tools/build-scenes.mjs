@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Génère les 16 illustrations SVG « cozy game » du Café Câlin.
+ * Génère les 12 illustrations SVG « cozy game » du Café Câlin.
  * Usage : node tools/build-scenes.mjs
  */
 import fs from 'node:fs';
@@ -30,6 +30,7 @@ const CATALOG = {
   cream: [
     { id: 'mint', label: 'Menthe' },
     { id: 'vanilla', label: 'Vanille' },
+    { id: 'baileys', label: 'Baileys' },
   ],
 };
 
@@ -37,6 +38,7 @@ const CATALOG = {
 const WORLD_BY_CREAM = {
   mint: 'noel',
   vanilla: 'vanilla',
+  baileys: 'baileys',
 };
 
 function sparkle(x, y, R, fill = '#FFF8EC', { rot = 0, opacity = 1, stroke = null, sw = 4 } = {}) {
@@ -253,6 +255,44 @@ function vanillaShop(x, y, s = 1, rot = 0) {
   </g>`;
 }
 
+function baileysBottle(x, y, s = 1, rot = 0) {
+  return `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(rot)}) scale(${f(s, 4)})">
+    <path d="M -46 -30 L -46 -150 C -46 -190 -20 -208 -14 -232 L -14 -290 L 14 -290 L 14 -232 C 20 -208 46 -190 46 -150 L 46 -30 C 46 -10 32 0 22 0 L -22 0 C -32 0 -46 -10 -46 -30 Z" fill="#5A3825" stroke="${INK}" stroke-width="9" stroke-linejoin="round"/>
+    <rect x="-18" y="-322" width="36" height="40" rx="8" fill="#D9A85A" stroke="${INK}" stroke-width="8"/>
+    <path d="M -34 -152 C -38 -110 -38 -72 -34 -42" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity=".24"/>
+    <rect x="-34" y="-154" width="68" height="94" rx="14" fill="#FFF5E2" stroke="${INK}" stroke-width="7"/>
+    <rect x="-26" y="-146" width="52" height="78" rx="10" fill="none" stroke="#C08A50" stroke-width="4"/>
+    ${heart(0, -108, 28, '#8B5A2B')}
+    <path d="M -14 -80 L 14 -80" fill="none" stroke="#B27A46" stroke-width="5" stroke-linecap="round"/>
+    <path d="M -7 -69 L 7 -69" fill="none" stroke="#D2A16C" stroke-width="4" stroke-linecap="round"/>
+  </g>`;
+}
+
+function baileysBar(x, y, s = 1, rot = 0) {
+  let awning = '';
+  for (let i = 0; i < 5; i += 1) {
+    const sx = -75 + i * 30;
+    const fill = i % 2 === 0 ? '#FFF3DC' : '#9A6A3E';
+    awning += `<path d="M ${sx} -104 L ${sx + 30} -104 L ${sx + 30} -82 C ${sx + 30} -72 ${sx + 22} -67 ${sx + 15} -67 C ${sx + 8} -67 ${sx} -72 ${sx} -82 Z" fill="${fill}" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>`;
+  }
+  return `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(rot)}) scale(${f(s, 4)})">
+    <rect x="34" y="-160" width="24" height="46" rx="7" fill="#B47A43" stroke="${INK}" stroke-width="8"/>
+    <path d="M -94 -102 L 0 -158 L 94 -102 Z" fill="#7B4C2B" stroke="${INK}" stroke-width="9" stroke-linejoin="round"/>
+    <path d="M -46 -118 L -18 -136" fill="none" stroke="#FFF4DC" stroke-width="6" stroke-linecap="round" opacity=".45"/>
+    <rect x="-72" y="-100" width="144" height="100" rx="14" fill="#FFF5E4" stroke="${INK}" stroke-width="9"/>
+    ${awning}
+    <rect x="-56" y="-62" width="54" height="40" rx="8" fill="#EBCFA6" stroke="${INK}" stroke-width="8"/>
+    <path d="M -45 -42 L -15 -42 L -15 -32 C -15 -23 -21 -17 -30 -17 C -39 -17 -45 -23 -45 -32 Z" fill="#FFF8EC" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M -15 -39 C -4 -39 -4 -25 -15 -25" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>
+    <path d="M -36 -49 C -39 -54 -33 -56 -36 -62 M -24 -49 C -27 -54 -21 -56 -24 -62" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round" opacity=".65"/>
+    <rect x="-60" y="-26" width="62" height="12" rx="6" fill="#9A6A3E" stroke="${INK}" stroke-width="7"/>
+    <path d="M 12 -2 L 12 -62 C 12 -78 52 -78 52 -62 L 52 -2 Z" fill="#6B4226" stroke="${INK}" stroke-width="8" stroke-linejoin="round"/>
+    <circle cx="42" cy="-30" r="4.5" fill="#F6D58C" stroke="${INK}" stroke-width="3"/>
+    <circle cx="0" cy="-176" r="23" fill="#FFF5E2" stroke="${INK}" stroke-width="8"/>
+    ${coffeeBean(0, -176, 27, -12, '#6B4226')}
+  </g>`;
+}
+
 /* --------------------------------------------------------------------------
    Jardin
    -------------------------------------------------------------------------- */
@@ -347,12 +387,34 @@ function vanillaPod(x, y, s = 0.8, rot = 0) {
   </g>`;
 }
 
+function coffeeBean(x, y, size = 30, rot = 0, fill = '#6B4226') {
+  const k = size / 30;
+  return `<g transform="translate(${f(x)} ${f(y)}) rotate(${rot}) scale(${f(k, 4)})">
+    <ellipse cx="0" cy="0" rx="13" ry="19" fill="${fill}" stroke="${INK}" stroke-width="${f(5 / k)}" transform="rotate(-18)"/>
+    <path d="M -5 -14 C 4 -6 -4 6 5 14" fill="none" stroke="#E8C59A" stroke-width="${f(3.6 / k)}" stroke-linecap="round" transform="rotate(-18)"/>
+  </g>`;
+}
+
+function chocolateTruffle(x, y, s = 1, rot = 0, fill = '#5E3A24') {
+  return `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(rot)}) scale(${f(s, 4)})">
+    <ellipse cx="0" cy="22" rx="32" ry="9" fill="rgba(40,20,10,.16)"/>
+    <path d="M -30 -4 C -30 -26 -16 -38 0 -38 C 16 -38 30 -26 30 -4 C 30 16 17 26 0 26 C -17 26 -30 16 -30 -4 Z" fill="${fill}" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M -18 -22 C -10 -30 4 -32 14 -27" fill="none" stroke="#C99A67" stroke-width="5" stroke-linecap="round" opacity=".75"/>
+    <path d="M -18 -12 C -10 -21 -2 -21 4 -12 C 10 -3 18 -5 22 -13" fill="none" stroke="#F3D7B0" stroke-width="4" stroke-linecap="round" opacity=".65"/>
+    <path d="M -22 3 C -12 12 10 12 22 0 C 12 19 -12 21 -22 3 Z" fill="#7A4C2C" opacity=".45"/>
+  </g>`;
+}
+
 function dollop(x, y, s, cream, rot = 0) {
   const mint = cream === 'mint';
-  const fill = mint ? 'url(#mintGrad)' : 'url(#vanillaGrad)';
+  const baileys = cream === 'baileys';
+  const fill = mint ? 'url(#mintGrad)' : baileys ? 'url(#baileysGrad)' : 'url(#vanillaGrad)';
   const backLeaves = mint
     ? `${leaf(-34, -20, 46, -58, '#7FB37B', { stroke: INK, sw: 6, veinColor: '#4F7C58' })}${leaf(36, -20, 42, 48, '#8FBE88', { stroke: INK, sw: 6, veinColor: '#4F7C58' })}`
-    : vanillaFlower(-40, -18, 38, -18);
+    : baileys
+      ? `${coffeeBean(-38, -18, 34, -28, '#6B4226')}${coffeeBean(38, -18, 32, 32, '#7A4B2A')}`
+      : vanillaFlower(-40, -18, 38, -18);
+  const speckColor = baileys ? '#6B4226' : '#8E5E3F';
   const specks = mint
     ? ''
     : [
@@ -360,11 +422,13 @@ function dollop(x, y, s, cream, rot = 0) {
         [-18, -22, 2.1], [-6, -30, 2.4], [8, -24, 1.9], [16, -38, 2.2], [4, -42, 1.7], [-10, -40, 1.9],
         [30, -16, 1.8], [-30, -16, 1.7],
       ]
-        .map(([sx, sy, sr]) => `<circle cx="${sx}" cy="${sy}" r="${sr}" fill="#8E5E3F" opacity=".85"/>`)
+        .map(([sx, sy, sr]) => `<circle cx="${sx}" cy="${sy}" r="${sr}" fill="${speckColor}" opacity=".85"/>`)
         .join('');
   const frontLeaves = mint
     ? `${leaf(-26, 4, 36, -72, '#8FBE88', { stroke: INK, sw: 5.5, veinColor: '#4F7C58' })}${leaf(26, 6, 32, 62, '#7FB37B', { stroke: INK, sw: 5.5, veinColor: '#4F7C58' })}`
-    : '';
+    : baileys
+      ? `<path d="M -28 3 C -14 -3 2 7 16 1 C 24 -2 30 -1 34 -4" fill="none" stroke="#8B5A2B" stroke-width="5" stroke-linecap="round" opacity=".8"/>`
+      : '';
   return `<g transform="translate(${f(x)} ${f(y)}) rotate(${rot}) scale(${f(s, 4)})">
     ${backLeaves}
     <path d="M -44 6 C -48 -10 -31 -21 -15 -18 C -7 -25 9 -25 16 -18 C 33 -21 48 -10 44 6 C 32 14 -32 14 -44 6 Z" fill="${fill}" stroke="${INK}" stroke-width="6.5" stroke-linejoin="round"/>
@@ -387,9 +451,16 @@ function garnishFront(cream) {
       ${peppermint(310, 772, 23, 12, '#D9574F')}
     </g>`;
   }
+  if (cream === 'vanilla') {
+    return `<g>
+      ${vanillaPod(306, 744, 0.86, 0)}
+      ${vanillaFlower(303, 730, 46, -12)}
+    </g>`;
+  }
   return `<g>
-    ${vanillaPod(306, 744, 0.86, 0)}
-    ${vanillaFlower(303, 730, 46, -12)}
+    ${coffeeBean(308, 746, 38, -24, '#6B4226')}
+    ${coffeeBean(342, 756, 34, 28, '#7A4B2A')}
+    ${chocolateTruffle(314, 774, 0.44, 8, '#5E3A24')}
   </g>`;
 }
 
@@ -424,14 +495,21 @@ function surfaceContents(o, cx, cy, rx, ry) {
   const coffeePath = `M ${f(cx - rx * 0.9)} ${f(cy + ry * 0.42)} C ${f(cx - rx * 0.62)} ${f(cy + ry * 0.86)} ${f(cx + rx * 0.62)} ${f(cy + ry * 0.86)} ${f(cx + rx * 0.9)} ${f(cy + ry * 0.42)}`;
   const highlightPath = `M ${f(cx - rx * 0.78)} ${f(cy + ry * 0.44)} C ${f(cx - rx * 0.5)} ${f(cy + ry * 0.74)} ${f(cx + rx * 0.5)} ${f(cy + ry * 0.74)} ${f(cx + rx * 0.78)} ${f(cy + ry * 0.44)}`;
   const mint = o.cream === 'mint';
+  const baileys = o.cream === 'baileys';
   const ribbon = mint
     ? `<path d="${coffeePath}" fill="none" stroke="#B4E0B6" stroke-width="21" stroke-linecap="round"/>
        <path d="${coffeePath}" fill="none" stroke="#E1F4DE" stroke-width="6" stroke-linecap="round" opacity=".9" transform="translate(0 -3)"/>`
-    : `<path d="${coffeePath}" fill="none" stroke="#FFF0D5" stroke-width="21" stroke-linecap="round"/>
-       <path d="${highlightPath}" fill="none" stroke="#FFFBEF" stroke-width="6" stroke-linecap="round" opacity=".9"/>
-       ${[[-86, 0.52], [-62, 0.66], [-30, 0.72], [6, 0.74], [40, 0.7], [72, 0.6], [92, 0.46], [-50, 0.58], [24, 0.62], [58, 0.52]]
-         .map(([dx, dy]) => `<circle cx="${f(cx + (dx / 100) * rx)}" cy="${f(cy + dy * ry)}" r="2.8" fill="#8E5E3F" opacity=".8"/>`)
-         .join('')}`;
+    : baileys
+      ? `<path d="${coffeePath}" fill="none" stroke="#D9A066" stroke-width="21" stroke-linecap="round"/>
+         <path d="${coffeePath}" fill="none" stroke="#F6DFC0" stroke-width="6" stroke-linecap="round" opacity=".9" transform="translate(0 -3)"/>
+         ${[[-82, 0.54], [-56, 0.68], [-24, 0.73], [10, 0.73], [44, 0.67], [76, 0.55], [-40, 0.6], [28, 0.61], [58, 0.5]]
+           .map(([dx, dy]) => `<circle cx="${f(cx + (dx / 100) * rx)}" cy="${f(cy + dy * ry)}" r="2.8" fill="#6B4226" opacity=".8"/>`)
+           .join('')}`
+      : `<path d="${coffeePath}" fill="none" stroke="#FFF0D5" stroke-width="21" stroke-linecap="round"/>
+         <path d="${highlightPath}" fill="none" stroke="#FFFBEF" stroke-width="6" stroke-linecap="round" opacity=".9"/>
+         ${[[-86, 0.52], [-62, 0.66], [-30, 0.72], [6, 0.74], [40, 0.7], [72, 0.6], [92, 0.46], [-50, 0.58], [24, 0.62], [58, 0.52]]
+           .map(([dx, dy]) => `<circle cx="${f(cx + (dx / 100) * rx)}" cy="${f(cy + dy * ry)}" r="2.8" fill="#8E5E3F" opacity=".8"/>`)
+           .join('')}`;
 
   const art =
     o.art === 'heart'
@@ -451,8 +529,9 @@ function surfaceContents(o, cx, cy, rx, ry) {
 
 function heroHot(o) {
   const isVanilla = o.world === 'vanilla';
-  const ring = isVanilla ? '#D9A45E' : '#D9574F';
-  const handleInner = isVanilla ? '#EFD1A4' : '#CDE7D9';
+  const isBaileys = o.world === 'baileys';
+  const ring = isBaileys ? '#B47A43' : isVanilla ? '#D9A45E' : '#D9574F';
+  const handleInner = isBaileys ? '#EBD2AE' : isVanilla ? '#EFD1A4' : '#CDE7D9';
   return `
     <!-- ombre, soucoupe -->
     <ellipse cx="500" cy="746" rx="236" ry="52" fill="rgba(66,32,20,.16)"/>
@@ -485,7 +564,8 @@ function iceCube(x, y, size, rot) {
 
 function heroIced(o) {
   const isVanilla = o.world === 'vanilla';
-  const coasterFill = isVanilla ? '#EBC38E' : '#3F7A60';
+  const isBaileys = o.world === 'baileys';
+  const coasterFill = isBaileys ? '#7C4E2E' : isVanilla ? '#EBC38E' : '#3F7A60';
   const ring = '#FFF8EA';
   return `
     <ellipse cx="500" cy="758" rx="214" ry="46" fill="rgba(66,32,20,.16)"/>
@@ -657,10 +737,72 @@ function noelWorld(o) {
 }
 
 /* --------------------------------------------------------------------------
+   Décor : Bar à Baileys (soirée café, chocolat et liqueur crémeuse)
+   -------------------------------------------------------------------------- */
+function baileysWorld(o) {
+  const skirt = 'M 62 694 C 56 760 64 818 52 852 C 84 894 136 896 166 858 C 202 902 258 904 286 862 C 322 908 382 908 412 864 C 448 912 512 912 544 864 C 578 908 640 908 668 862 C 704 904 762 902 796 858 C 830 898 888 894 948 850 C 936 810 944 752 938 694 Z';
+  return `
+    <rect width="1000" height="1000" fill="url(#skyGrad)"/>
+
+    <!-- guirlande lumineuse chaude -->
+    ${lightString(-10, 58, 245, 188, 500, 96, 6, ['#E8B96F', '#FFF4DC', '#C98C4E', '#FFF4DC', '#E8B96F', '#C98C4E'])}
+    ${lightString(500, 96, 760, 188, 1010, 56, 6, ['#C98C4E', '#FFF4DC', '#E8B96F', '#FFF4DC', '#C98C4E', '#E8B96F'])}
+
+    <!-- étincelles et grains de café dans le ciel -->
+    ${sparkle(108, 256, 16, '#FFF7E8')}
+    ${sparkle(330, 218, 11, '#FFF7E8')}
+    ${sparkle(604, 226, 13, '#FFF7E8')}
+    ${sparkle(938, 244, 15, '#FFF7E8')}
+    ${coffeeBean(742, 300, 30, 22, '#7A4B2A')}
+    ${dot(456, 250, 4, '#FFF7E8', 0.8)}
+    ${dot(842, 336, 4, '#FFF7E8', 0.8)}
+
+    <!-- collines café et caramel -->
+    <path d="M -30 522 C 110 412 285 405 432 482 C 560 405 730 388 862 452 C 930 426 990 448 1030 492 L 1030 1030 L -30 1030 Z" fill="#E8C398" stroke="${INK}" stroke-width="9" stroke-linejoin="round"/>
+    <path d="M 568 574 C 664 468 834 436 1030 496 L 1030 680 L 540 680 Z" fill="#D5A26E" stroke="${INK}" stroke-width="9" stroke-linejoin="round"/>
+    <path d="M -30 606 C 96 506 280 500 452 568 L 452 680 L -30 680 Z" fill="#F3DDBB" stroke="${INK}" stroke-width="9" stroke-linejoin="round"/>
+
+    <!-- bar à Baileys -->
+    ${baileysBar(188, 524, 0.84, -2)}
+
+    <!-- grande bouteille de Baileys et grains de café -->
+    ${baileysBottle(858, 646, 1.04, 4)}
+    ${coffeeBean(766, 620, 46, -28, '#6B4226')}
+    ${coffeeBean(806, 654, 38, 34, '#7A4B2A')}
+
+    <!-- nappe chocolat et crème -->
+    <path d="${skirt}" fill="url(#skirtGrad)" stroke="${INK}" stroke-width="10" stroke-linejoin="round"/>
+    <path d="${skirt}" fill="url(#dotsPattern)" opacity=".8"/>
+    <path d="${skirt}" fill="none" stroke="${INK}" stroke-width="10" stroke-linejoin="round"/>
+    <ellipse cx="500" cy="690" rx="440" ry="162" fill="#FFF8EC"/>
+    <ellipse cx="500" cy="690" rx="440" ry="162" fill="url(#clothPattern)"/>
+    <ellipse cx="500" cy="690" rx="440" ry="162" fill="none" stroke="${INK}" stroke-width="10"/>
+    <path d="M 132 640 C 250 576 390 550 540 550" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" opacity=".6"/>
+
+    <!-- héros -->
+    ${o.temp === 'hot' ? heroHot(o) : heroIced(o)}
+
+    <!-- assiette de truffes au chocolat -->
+    <ellipse cx="812" cy="770" rx="82" ry="24" fill="rgba(60,35,25,.12)"/>
+    <ellipse cx="812" cy="762" rx="82" ry="24" fill="#FFFBF3" stroke="${INK}" stroke-width="8"/>
+    <ellipse cx="812" cy="762" rx="57" ry="14" fill="none" stroke="rgba(74,44,33,.18)" stroke-width="4"/>
+    ${chocolateTruffle(804, 728, 0.66, -4, '#5E3A24')}
+    ${chocolateTruffle(788, 748, 0.88, -6, '#6B4226')}
+    ${chocolateTruffle(842, 756, 0.68, 10, '#84532F')}
+
+    <!-- miettes de cacao -->
+    ${dot(285, 806, 5, '#8B5A2B', 0.8)}
+    ${dot(662, 812, 4.5, '#D9A066', 0.9)}
+    ${dot(610, 790, 4, '#6B4226', 0.8)}
+  `;
+}
+
+/* --------------------------------------------------------------------------
    Définitions & assemblage
    -------------------------------------------------------------------------- */
 function defs(o) {
   const isVanilla = o.world === 'vanilla';
+  const isBaileys = o.world === 'baileys';
   const surfaceEllipse =
     o.temp === 'hot'
       ? '<ellipse cx="500" cy="473" rx="131" ry="47"/>'
@@ -674,16 +816,20 @@ function defs(o) {
   return `<defs>
     <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
       ${
-        isVanilla
-          ? '<stop offset="0" stop-color="#FFF5DF"/><stop offset=".55" stop-color="#FBE6C4"/><stop offset="1" stop-color="#F7D9AE"/>'
-          : '<stop offset="0" stop-color="#E9F4EF"/><stop offset=".55" stop-color="#F5F0E9"/><stop offset="1" stop-color="#F8E5DF"/>'
+        isBaileys
+          ? '<stop offset="0" stop-color="#FBEBD5"/><stop offset=".55" stop-color="#F0CFA3"/><stop offset="1" stop-color="#D8A672"/>'
+          : isVanilla
+            ? '<stop offset="0" stop-color="#FFF5DF"/><stop offset=".55" stop-color="#FBE6C4"/><stop offset="1" stop-color="#F7D9AE"/>'
+            : '<stop offset="0" stop-color="#E9F4EF"/><stop offset=".55" stop-color="#F5F0E9"/><stop offset="1" stop-color="#F8E5DF"/>'
       }
     </linearGradient>
     <linearGradient id="cupGrad" x1="0" y1="0" x2="0" y2="1">
       ${
-        isVanilla
-          ? '<stop offset="0" stop-color="#FFFCF5"/><stop offset="1" stop-color="#F4DDB8"/>'
-          : '<stop offset="0" stop-color="#FFFCF6"/><stop offset="1" stop-color="#DDEFE4"/>'
+        isBaileys
+          ? '<stop offset="0" stop-color="#FFFBF2"/><stop offset="1" stop-color="#EBD3B0"/>'
+          : isVanilla
+            ? '<stop offset="0" stop-color="#FFFCF5"/><stop offset="1" stop-color="#F4DDB8"/>'
+            : '<stop offset="0" stop-color="#FFFCF6"/><stop offset="1" stop-color="#DDEFE4"/>'
       }
     </linearGradient>
     <linearGradient id="foamGrad" x1="0" y1="0" x2="0" y2="1">
@@ -701,8 +847,11 @@ function defs(o) {
     <linearGradient id="vanillaGrad" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#FFFAED"/><stop offset="1" stop-color="#F3E0BF"/>
     </linearGradient>
+    <linearGradient id="baileysGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF3DC"/><stop offset="1" stop-color="#DDB27C"/>
+    </linearGradient>
     <linearGradient id="skirtGrad" x1="0" y1="0" x2="0" y2="1">
-      ${isVanilla ? '<stop offset="0" stop-color="#F7E2BC"/><stop offset="1" stop-color="#EAC28A"/>' : '<stop offset="0" stop-color="#4B866A"/><stop offset="1" stop-color="#2F6A50"/>'}
+      ${isBaileys ? '<stop offset="0" stop-color="#9A6A3F"/><stop offset="1" stop-color="#6B4226"/>' : isVanilla ? '<stop offset="0" stop-color="#F7E2BC"/><stop offset="1" stop-color="#EAC28A"/>' : '<stop offset="0" stop-color="#4B866A"/><stop offset="1" stop-color="#2F6A50"/>'}
     </linearGradient>
     <linearGradient id="woodGrad" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#F1CD9F"/><stop offset="1" stop-color="#DDAE7D"/>
@@ -714,10 +863,10 @@ function defs(o) {
       <stop offset="0" stop-color="#B9DBD6"/><stop offset="1" stop-color="#93C0BB"/>
     </linearGradient>
     <pattern id="strawStripe" width="32" height="32" patternUnits="userSpaceOnUse" patternTransform="rotate(24)">
-      <rect width="32" height="32" fill="#FFF8F0"/><rect width="16" height="32" fill="${isVanilla ? '#D9A35B' : '#D9574F'}"/>
+      <rect width="32" height="32" fill="#FFF8F0"/><rect width="16" height="32" fill="${isBaileys ? '#8B5A2B' : isVanilla ? '#D9A35B' : '#D9574F'}"/>
     </pattern>
     <pattern id="clothPattern" width="76" height="76" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)">
-      <rect width="38" height="76" fill="${isVanilla ? '#DA9E5F' : '#D96B63'}" opacity=".14"/><rect width="76" height="38" fill="${isVanilla ? '#DA9E5F' : '#D96B63'}" opacity=".14"/>
+      <rect width="38" height="76" fill="${isBaileys ? '#B27B4A' : isVanilla ? '#DA9E5F' : '#D96B63'}" opacity=".14"/><rect width="76" height="38" fill="${isBaileys ? '#B27B4A' : isVanilla ? '#DA9E5F' : '#D96B63'}" opacity=".14"/>
     </pattern>
     <pattern id="caneRed" width="46" height="46" patternUnits="userSpaceOnUse" patternTransform="rotate(34)">
       <rect width="46" height="46" fill="#FFF8F0"/><rect width="23" height="46" fill="#DD5A52"/>
@@ -735,14 +884,19 @@ function defs(o) {
 }
 
 function buildScene(o) {
+  const worldLabels = {
+    noel: 'dans un décor de Noël',
+    vanilla: 'dans une maison vanille',
+    baileys: 'dans un bar à Baileys',
+  };
   const labels = {
     temp: CATALOG.temp.find((item) => item.id === o.temp).label.toLowerCase(),
     art: o.art === 'heart' ? 'de cœur' : 'de feuille',
     cream: CATALOG.cream.find((item) => item.id === o.cream).label.toLowerCase(),
-    world: o.world === 'vanilla' ? 'dans une maison vanille' : 'dans un décor de Noël',
+    world: worldLabels[o.world],
   };
   const title = `Café ${labels.temp} au dessin ${labels.art}, saveur ${labels.cream}, ${labels.world}`;
-  const inner = o.world === 'vanilla' ? vanillaWorld(o) : noelWorld(o);
+  const inner = o.world === 'vanilla' ? vanillaWorld(o) : o.world === 'baileys' ? baileysWorld(o) : noelWorld(o);
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000" role="img" aria-labelledby="sceneTitle">
   <title id="sceneTitle">${title}</title>
 ${defs(o)}
@@ -752,7 +906,7 @@ ${inner}
 }
 
 /* --------------------------------------------------------------------------
-   Génération des 8 scènes (l'univers découle de la saveur)
+   Génération des 12 scènes (l'univers découle de la saveur)
    -------------------------------------------------------------------------- */
 if (fs.existsSync(OUT_DIR)) {
   for (const file of fs.readdirSync(OUT_DIR)) {

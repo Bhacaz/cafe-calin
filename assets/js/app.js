@@ -24,6 +24,7 @@
     cream: [
       { id: 'mint', label: 'Canne de bonbons à la menthe de Noël' },
       { id: 'vanilla', label: 'Vanille' },
+      { id: 'baileys', label: 'Baileys' },
     ],
   };
 
@@ -31,6 +32,7 @@
   const WORLD_BY_CREAM = {
     mint: { id: 'noel', label: 'Noël menthe & canne de bonbons' },
     vanilla: { id: 'vanilla', label: 'Maison vanille' },
+    baileys: { id: 'baileys', label: 'Bar à Baileys' },
   };
 
   const RECIPE_NAMES = {
@@ -42,6 +44,10 @@
     'iced-heart-vanilla': 'Cœur glacé vanille',
     'iced-leaf-mint': 'Rosée de givre',
     'iced-leaf-vanilla': 'Flocon vanille',
+    'hot-heart-baileys': 'Cœur irlandais',
+    'hot-leaf-baileys': 'Feuille café',
+    'iced-heart-baileys': 'Cœur glacé Baileys',
+    'iced-leaf-baileys': 'Rosée irlandaise',
   };
 
   const RECIPE_KEYS = Object.keys(RECIPE_NAMES);
@@ -103,8 +109,18 @@
     const world = WORLD_BY_CREAM[cream].id;
     const tempText = temp === 'hot' ? 'chaud' : 'glacé';
     const artText = art === 'heart' ? 'un dessin de cœur' : 'un dessin de feuille';
-    const creamText = cream === 'mint' ? 'une canne de bonbons à la menthe de Noël' : 'une saveur vanille';
-    const worldText = world === 'vanilla' ? 'dans une maison vanille' : 'dans un décor de Noël';
+    const creamText =
+      {
+        mint: 'une canne de bonbons à la menthe de Noël',
+        vanilla: 'une saveur vanille',
+        baileys: 'une touche de Baileys',
+      }[cream] || 'une saveur vanille';
+    const worldText =
+      {
+        noel: 'dans un décor de Noël',
+        vanilla: 'dans une maison vanille',
+        baileys: 'dans un bar à Baileys',
+      }[world] || 'dans un décor de Noël';
     return `Illustration d'un café ${tempText} avec ${artText} sur la mousse, ${creamText}, ${worldText}.`;
   }
 
@@ -537,6 +553,7 @@
   const THEMES = {
     mint: { color: '#F2F7F3', accent: '#2F6B52' },
     vanilla: { color: '#FBF4E9', accent: '#B27A3E' },
+    baileys: { color: '#F7EEE3', accent: '#8B5A2B' },
   };
 
   function applyTheme(theme) {
@@ -561,7 +578,7 @@
     const name = RECIPE_NAMES[key];
     const labels = currentLabels();
     const indices = { temp: state.temp, art: state.art, cream: state.cream };
-    const theme = indices.cream === 1 ? 'vanilla' : 'mint';
+    const theme = CATALOG.cream[indices.cream].id;
 
     applyTheme(theme);
     swapImage(key, indices);
@@ -1039,7 +1056,7 @@
     const labels = currentLabels();
     const selection = labels.join(' · ');
     const phrase = getTrimmedPhrase();
-    const theme = currentIds()[2] === 'vanilla' ? 'vanilla' : 'mint';
+    const theme = currentIds()[2];
     const accent = THEMES[theme].accent;
 
     await ensureCanvasFonts();

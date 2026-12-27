@@ -65,6 +65,21 @@ html[data-theme="vanilla"] {
   --accent-deep: #94612D;
 }
 
+/* Thème Baileys : café, chocolat et liqueur crémeuse */
+html[data-theme="baileys"] {
+  --bg: #F7EEE3;
+  --bg-top: #FBF5EC;
+  --bg-bottom: #F2E7D8;
+  --surface: #FFFBF5;
+  --soft: #EDE0CE;
+  --wheels-bg: rgba(255, 251, 245, 0.8);
+  --wash-1: rgba(226, 193, 150, 0.72);
+  --wash-2: rgba(190, 143, 104, 0.42);
+  --accent: #8B5A2B;
+  --accent-rgb: 139, 90, 43;
+  --accent-deep: #6E4520;
+}
+
 /* ---------- Base ---------- */
 *,
 *::before,

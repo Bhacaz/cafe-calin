@@ -22,6 +22,9 @@
     <linearGradient id="vanillaGrad" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#FFFAED"/><stop offset="1" stop-color="#F3E0BF"/>
     </linearGradient>
+    <linearGradient id="baileysGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF3DC"/><stop offset="1" stop-color="#DDB27C"/>
+    </linearGradient>
     <linearGradient id="skirtGrad" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#F7E2BC"/><stop offset="1" stop-color="#EAC28A"/>
     </linearGradient>
@@ -189,8 +192,8 @@
     <g clip-path="url(#surfaceClip)">
     <path d="M 397.82 468.3 C 434.5 443.86 513.1 439.16 573.36 452.32" fill="none" stroke="#F7E5CF" stroke-width="10" stroke-linecap="round" opacity=".45"/>
     <path d="M 382.1 492.74 C 418.78 513.42 581.22 513.42 617.9 492.74" fill="none" stroke="#FFF0D5" stroke-width="21" stroke-linecap="round"/>
-       <path d="M 397.82 493.68 C 434.5 507.78 565.5 507.78 602.18 493.68" fill="none" stroke="#FFFBEF" stroke-width="6" stroke-linecap="round" opacity=".9"/>
-       <circle cx="387.34" cy="497.44" r="2.8" fill="#8E5E3F" opacity=".8"/><circle cx="418.78" cy="504.02" r="2.8" fill="#8E5E3F" opacity=".8"/><circle cx="460.7" cy="506.84" r="2.8" fill="#8E5E3F" opacity=".8"/><circle cx="507.86" cy="507.78" r="2.8" fill="#8E5E3F" opacity=".8"/><circle cx="552.4" cy="505.9" r="2.8" fill="#8E5E3F" opacity=".8"/><circle cx="594.32" cy="501.2" r="2.8" fill="#8E5E3F" opacity=".8"/><circle cx="620.52" cy="494.62" r="2.8" fill="#8E5E3F" opacity=".8"/><circle cx="434.5" cy="500.26" r="2.8" fill="#8E5E3F" opacity=".8"/><circle cx="531.44" cy="502.14" r="2.8" fill="#8E5E3F" opacity=".8"/><circle cx="575.98" cy="497.44" r="2.8" fill="#8E5E3F" opacity=".8"/>
+         <path d="M 397.82 493.68 C 434.5 507.78 565.5 507.78 602.18 493.68" fill="none" stroke="#FFFBEF" stroke-width="6" stroke-linecap="round" opacity=".9"/>
+         <circle cx="387.34" cy="497.44" r="2.8" fill="#8E5E3F" opacity=".8"/><circle cx="418.78" cy="504.02" r="2.8" fill="#8E5E3F" opacity=".8"/><circle cx="460.7" cy="506.84" r="2.8" fill="#8E5E3F" opacity=".8"/><circle cx="507.86" cy="507.78" r="2.8" fill="#8E5E3F" opacity=".8"/><circle cx="552.4" cy="505.9" r="2.8" fill="#8E5E3F" opacity=".8"/><circle cx="594.32" cy="501.2" r="2.8" fill="#8E5E3F" opacity=".8"/><circle cx="620.52" cy="494.62" r="2.8" fill="#8E5E3F" opacity=".8"/><circle cx="434.5" cy="500.26" r="2.8" fill="#8E5E3F" opacity=".8"/><circle cx="531.44" cy="502.14" r="2.8" fill="#8E5E3F" opacity=".8"/><circle cx="575.98" cy="497.44" r="2.8" fill="#8E5E3F" opacity=".8"/>
     <path d="M 0 10 C -2.4 7.2 -12 2 -12 -4 C -12 -8.4 -8.8 -11 -5.2 -11 C -2.6 -11 -0.8 -9.6 0 -7.8 C 0.8 -9.6 2.6 -11 5.2 -11 C 8.8 -11 12 -8.4 12 -4 C 12 2 2.4 7.2 0 10 Z" fill="rgba(105,60,35,.28)" opacity="1" transform="translate(501 478) rotate(-4) scale(3.92)"/>
          <path d="M 0 10 C -2.4 7.2 -12 2 -12 -4 C -12 -8.4 -8.8 -11 -5.2 -11 C -2.6 -11 -0.8 -9.6 0 -7.8 C 0.8 -9.6 2.6 -11 5.2 -11 C 8.8 -11 12 -8.4 12 -4 C 12 2 2.4 7.2 0 10 Z" fill="#FFFBF4" stroke="#8C583A" stroke-width="1.28" stroke-linejoin="round" opacity="1" transform="translate(500 473) rotate(-4) scale(3.92)"/>
     <circle cx="434" cy="451" r="4.5" fill="#FFF6E6" opacity="0.7"/>
@@ -218,19 +221,19 @@
     
   </g>
     <g>
-    <g transform="translate(306 744) rotate(0) scale(0.86)">
+      <g transform="translate(306 744) rotate(0) scale(0.86)">
     <path d="M 0 4 C 26 -22 76 -18 116 18 C 92 14 64 14 40 20 C 20 25 6 18 0 4 Z" fill="#6F4731" stroke="#4A2C21" stroke-width="9" stroke-linejoin="round"/>
     <path d="M 16 0 C 40 -12 72 -10 99 8" fill="none" stroke="#A67A57" stroke-width="5" stroke-linecap="round" opacity=".9"/>
     <path d="M 34 12 C 54 6 74 8 91 14" fill="none" stroke="#3E2518" stroke-width="3.4" stroke-linecap="round" opacity=".55"/>
     <circle cx="58" cy="2" r="2.4" fill="#3E2518" opacity=".5"/>
     <circle cx="76" cy="6" r="2" fill="#3E2518" opacity=".5"/>
   </g>
-    <g transform="translate(303 730) rotate(-12) scale(1)">
+      <g transform="translate(303 730) rotate(-12) scale(1)">
     <ellipse cx="0" cy="-15" rx="9.5" ry="14" fill="#FFF8E4" stroke="#4A2C21" stroke-width="4.6" transform="rotate(0)"/><ellipse cx="0" cy="-15" rx="9.5" ry="14" fill="#FFF8E4" stroke="#4A2C21" stroke-width="4.6" transform="rotate(72)"/><ellipse cx="0" cy="-15" rx="9.5" ry="14" fill="#FFF8E4" stroke="#4A2C21" stroke-width="4.6" transform="rotate(144)"/><ellipse cx="0" cy="-15" rx="9.5" ry="14" fill="#FFF8E4" stroke="#4A2C21" stroke-width="4.6" transform="rotate(216)"/><ellipse cx="0" cy="-15" rx="9.5" ry="14" fill="#FFF8E4" stroke="#4A2C21" stroke-width="4.6" transform="rotate(288)"/>
     <circle r="8" fill="#F4D27A" stroke="#4A2C21" stroke-width="4.4"/>
     <circle cx="-2.5" cy="-2.5" r="2.2" fill="#FFF8E4" opacity=".8"/>
   </g>
-  </g>
+    </g>
   
 
     <!-- assiette de macarons -->

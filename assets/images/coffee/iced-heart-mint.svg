@@ -22,6 +22,9 @@
     <linearGradient id="vanillaGrad" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#FFFAED"/><stop offset="1" stop-color="#F3E0BF"/>
     </linearGradient>
+    <linearGradient id="baileysGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF3DC"/><stop offset="1" stop-color="#DDB27C"/>
+    </linearGradient>
     <linearGradient id="skirtGrad" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#4B866A"/><stop offset="1" stop-color="#2F6A50"/>
     </linearGradient>
