@@ -298,18 +298,21 @@ function baileysBar(x, y, s = 1, rot = 0) {
 /* --------------------------------------------------------------------------
    Cabane à sucre : rouge carotte, sirop d'érable et tire d'érable
    -------------------------------------------------------------------------- */
-function mapleLeaf(x, y, size, rot = 0, fill = '#DF5B2A', { stroke = INK, sw = 6, veins = false, veinColor = '#8E2F16', opacity = 1 } = {}) {
+function mapleLeaf(x, y, size, rot = 0, fill = '#DF5B2A', { stroke = INK, sw = 6, veins = true, veinColor = '#8E2F16', opacity = 1 } = {}) {
   const k = size / 72;
   const w = (v) => f(v / k);
   const vein = veins
-    ? `<g fill="none" stroke="${veinColor}" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M 0 22 L 0 -26" stroke-width="${w(4.5)}"/>
-        <path d="M 0 8 L -22 -6 M 0 8 L 22 -6 M 0 16 L -14 14 M 0 16 L 14 14" stroke-width="${w(3.5)}"/>
+    ? `<g fill="none" stroke="${veinColor}" stroke-linecap="round" stroke-linejoin="round" opacity=".6">
+        <path d="M 0 21 C -1 12 1 2 0 -32" stroke-width="${w(4)}"/>
+        <path d="M 0 3 C -6 -5 -13 -13 -18 -25 M 0 3 C 6 -5 13 -13 18 -25" stroke-width="${w(3.4)}"/>
+        <path d="M 0 13 C -9 8 -20 2 -31 -6 M 0 13 C 9 8 20 2 31 -6" stroke-width="${w(3.4)}"/>
+        <path d="M 0 18 L -13 24 M 0 18 L 13 24" stroke-width="${w(3.2)}"/>
       </g>`
     : '';
   return `<g opacity="${opacity}" transform="translate(${f(x)} ${f(y)}) rotate(${f(rot)}) scale(${f(k, 4)})">
-    <path d="M 0 -38 L 9 -21 L 23 -28 L 20 -11 L 37 -7 L 27 6 L 35 21 L 18 17 L 11 33 L 0 23 L -11 33 L -18 17 L -35 21 L -27 6 L -37 -7 L -20 -11 L -23 -28 L -9 -21 Z" fill="${fill}" stroke="${stroke}" stroke-width="${w(sw)}" stroke-linejoin="round"/>
-    <path d="M 0 22 L 0 40" fill="none" stroke="${stroke}" stroke-width="${w(sw * 0.75)}" stroke-linecap="round"/>
+    <path d="M 0 22 C 1 29 -1 36 0 42" fill="none" stroke="${stroke}" stroke-width="${w(sw * 0.8)}" stroke-linecap="round"/>
+    <path d="M 0 -42 Q 3 -32 6 -24 Q 14 -29 21 -33 Q 20 -22 20 -13 Q 30 -17 39 -20 Q 35 -8 32 1 Q 38 7 43 14 Q 32 15 23 17 Q 22 24 20 30 Q 13 25 5 21 Q 2 22 0 24 Q -2 22 -5 21 Q -13 25 -20 30 Q -22 24 -23 17 Q -32 15 -43 14 Q -38 7 -32 1 Q -35 -8 -39 -20 Q -30 -17 -20 -13 Q -20 -22 -21 -33 Q -14 -29 -6 -24 Q -3 -32 0 -42 Z" fill="${fill}" stroke="${stroke}" stroke-width="${w(sw)}" stroke-linejoin="round"/>
+    <path d="M -19 -24 Q -16 -16 -15 -9 M -15 3 Q -23 4 -32 7" fill="none" stroke="#FFF4DC" stroke-width="${w(5)}" stroke-linecap="round" opacity=".38"/>
     ${vein}
   </g>`;
 }
@@ -543,9 +546,9 @@ function garnishFront(cream) {
   }
   if (cream === 'erable') {
     return `<g>
-      ${mapleLeaf(310, 742, 54, -24, '#DF5B2A', { sw: 5.5 })}
-      ${mapleLeaf(350, 760, 42, 30, '#C63F20', { sw: 5.5 })}
-      ${mapleLeaf(316, 778, 34, 8, '#EF8236', { sw: 5.5 })}
+      ${mapleLeaf(310, 742, 60, -24, '#DF5B2A', { sw: 5.5 })}
+      ${mapleLeaf(350, 760, 47, 30, '#C63F20', { sw: 5.5 })}
+      ${mapleLeaf(316, 778, 38, 8, '#EF8236', { sw: 5.5 })}
     </g>`;
   }
   return `<g>
@@ -910,10 +913,10 @@ function erableWorld(o) {
     ${lightString(500, 96, 760, 188, 1010, 56, 6, ['#EF8236', '#FFF4DC', '#DF5B2A', '#FFF4DC', '#C63F20', '#EF8236'])}
 
     <!-- feuilles d'érable dans le ciel -->
-    ${mapleLeaf(108, 252, 34, -24, '#DF5B2A', { opacity: 0.95 })}
-    ${mapleLeaf(330, 214, 24, 18, '#EF8236', { opacity: 0.9 })}
-    ${mapleLeaf(604, 226, 28, -12, '#C63F20', { opacity: 0.92 })}
-    ${mapleLeaf(938, 240, 32, 28, '#DF5B2A', { opacity: 0.92 })}
+    ${mapleLeaf(108, 252, 38, -24, '#DF5B2A', { opacity: 0.95 })}
+    ${mapleLeaf(330, 214, 28, 18, '#EF8236', { opacity: 0.9 })}
+    ${mapleLeaf(604, 226, 32, -12, '#C63F20', { opacity: 0.92 })}
+    ${mapleLeaf(938, 240, 36, 28, '#DF5B2A', { opacity: 0.92 })}
     ${sparkle(458, 166, 13, '#FFF7E8')}
     ${dot(456, 278, 4, '#FFF7E8', 0.8)}
     ${dot(842, 332, 4, '#FFF7E8', 0.8)}
