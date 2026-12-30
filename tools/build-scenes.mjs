@@ -299,21 +299,22 @@ function baileysBar(x, y, s = 1, rot = 0) {
    Cabane à sucre : rouge carotte, sirop d'érable et tire d'érable
    -------------------------------------------------------------------------- */
 function mapleLeaf(x, y, size, rot = 0, fill = '#DF5B2A', { stroke = INK, sw = 6, veins = true, veinColor = '#8E2F16', opacity = 1 } = {}) {
-  const k = size / 72;
-  const w = (v) => f(v / k);
+  const s = size * 0.00028949;
+  const w = (v) => f(v / s);
   const vein = veins
-    ? `<g fill="none" stroke="${veinColor}" stroke-linecap="round" stroke-linejoin="round" opacity=".6">
-        <path d="M 0 21 C -1 12 1 2 0 -32" stroke-width="${w(4)}"/>
-        <path d="M 0 3 C -6 -5 -13 -13 -18 -25 M 0 3 C 6 -5 13 -13 18 -25" stroke-width="${w(3.4)}"/>
-        <path d="M 0 13 C -9 8 -20 2 -31 -6 M 0 13 C 9 8 20 2 31 -6" stroke-width="${w(3.4)}"/>
-        <path d="M 0 18 L -13 24 M 0 18 L 13 24" stroke-width="${w(3.2)}"/>
+    ? `<g fill="none" stroke="${veinColor}" stroke-linecap="round" stroke-linejoin="round" opacity=".58">
+        <path d="M 0 1050 L 0 -1830" stroke-width="${w(4.2)}"/>
+        <path d="M 0 180 L -650 -1190 M 0 180 L 650 -1190" stroke-width="${w(3.5)}"/>
+        <path d="M 0 520 L -1530 -230 M 0 520 L 1530 -230" stroke-width="${w(3.5)}"/>
+        <path d="M 0 1040 L -860 1000 M 0 1040 L 860 1000" stroke-width="${w(3.2)}"/>
       </g>`
     : '';
-  return `<g opacity="${opacity}" transform="translate(${f(x)} ${f(y)}) rotate(${f(rot)}) scale(${f(k, 4)})">
-    <path d="M 0 22 C 1 29 -1 36 0 42" fill="none" stroke="${stroke}" stroke-width="${w(sw * 0.8)}" stroke-linecap="round"/>
-    <path d="M 0 -42 Q 3 -32 6 -24 Q 14 -29 21 -33 Q 20 -22 20 -13 Q 30 -17 39 -20 Q 35 -8 32 1 Q 38 7 43 14 Q 32 15 23 17 Q 22 24 20 30 Q 13 25 5 21 Q 2 22 0 24 Q -2 22 -5 21 Q -13 25 -20 30 Q -22 24 -23 17 Q -32 15 -43 14 Q -38 7 -32 1 Q -35 -8 -39 -20 Q -30 -17 -20 -13 Q -20 -22 -21 -33 Q -14 -29 -6 -24 Q -3 -32 0 -42 Z" fill="${fill}" stroke="${stroke}" stroke-width="${w(sw)}" stroke-linejoin="round"/>
-    <path d="M -19 -24 Q -16 -16 -15 -9 M -15 3 Q -23 4 -32 7" fill="none" stroke="#FFF4DC" stroke-width="${w(5)}" stroke-linecap="round" opacity=".38"/>
-    ${vein}
+  return `<g opacity="${opacity}" transform="translate(${f(x)} ${f(y)}) rotate(${f(rot)}) scale(${f(s, 6)})">
+    <g transform="translate(0 -15)">
+      <path d="m-90 2030 45-863a95 95 0 0 0-111-98l-859 151 116-320a65 65 0 0 0-20-73l-941-762 212-99a65 65 0 0 0 34-79l-186-572 542 115a65 65 0 0 0 73-38l105-247 423 454a65 65 0 0 0 111-57l-204-1052 327 189a65 65 0 0 0 91-27l332-652 332 652a65 65 0 0 0 91 27l327-189-204 1052a65 65 0 0 0 111 57l423-454 105 247a65 65 0 0 0 73 38l542-115-186 572a65 65 0 0 0 34 79l212 99-941 762a65 65 0 0 0-20 73l116 320-859-151a95 95 0 0 0-111 98l45 863z" fill="${fill}" stroke="${stroke}" stroke-width="${w(sw)}" stroke-linejoin="round"/>
+      <path d="M -770 -400 C -950 -650 -1010 -850 -1080 -1130 M -1160 80 C -1350 -100 -1450 -300 -1530 -520" fill="none" stroke="#FFF4DC" stroke-width="${w(5.5)}" stroke-linecap="round" opacity=".32"/>
+      ${vein}
+    </g>
   </g>`;
 }
 
