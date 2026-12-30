@@ -5,7 +5,7 @@ Page statique et minimaliste pour composer un café avec trois roulettes, voir l
 ## Ouvrir la page
 
 - **En ligne (GitHub Pages)** : https://bhacaz.github.io/cafe-calin/
-- **Application installable (PWA)** : sur Android/Chrome, menu du navigateur → « Installer l’application » (ou l’icône d’installation dans la barre d’adresse). Sur iPhone, Safari → Partager → « Sur l’écran d’accueil ». Une fois ouverte une première fois, l’application fonctionne aussi hors ligne grâce au service worker.
+- **Application installable (PWA)** : sur Android/Chrome, menu du navigateur → « Installer l’application » (ou l’icône d’installation dans la barre d’adresse). Sur iPhone, Safari → Partager → « Sur l’écran d’accueil ». Les fichiers ne sont pas mis en cache par un service worker : chaque ouverture récupère la dernière version en ligne.
 - **Le plus simple en local** : ouvrir `index.html` dans un navigateur (double-clic). Les polices et les illustrations sont embarquées pour que tout fonctionne aussi hors ligne, sans serveur (le service worker n’est actif qu’en HTTP/HTTPS).
 - **Ou avec un petit serveur local** :
 
@@ -35,7 +35,7 @@ La combinaison et le mot sont mémorisés dans le navigateur (`localStorage`).
 cafe-calin/
 ├── index.html                  Page (structure minimale)
 ├── manifest.webmanifest        Manifeste PWA (nom, icônes, couleurs, standalone)
-├── sw.js                       Service worker (cache hors ligne)
+├── sw.js                       Service worker de nettoyage (retire les anciens caches)
 ├── assets/
 │   ├── css/styles.css          Styles + polices intégrées
 │   ├── js/app.js               Roulettes, aperçu, carte Canvas, partage, SW
@@ -62,4 +62,4 @@ cafe-calin/
   La commande régénère les 16 SVG dans `assets/images/coffee/` ainsi que `assets/coffee-data.js` (nécessaire pour la carte de partage quand la page est ouverte en `file://`).
 
 - **Carte partagée** : constante `CARD` et fonction `drawShareCard` dans `assets/js/app.js` (format 1080 × 1350, JPEG).
-- **Mise à jour hors ligne** : après une modification des fichiers mis en cache, incrémenter `CACHE_VERSION` dans `sw.js` (et la liste `APP_SHELL` si des fichiers sont ajoutés).
+- **Mise à jour** : l'application ne met plus ses fichiers en cache via le service worker. En cas de changement d'assets, incrémenter `ASSET_VERSION` dans `assets/js/app.js` et les paramètres `?v=` dans `index.html` pour forcer le rafraîchissement du cache navigateur.

@@ -59,6 +59,9 @@
   const RECIPE_KEYS = Object.keys(RECIPE_NAMES);
   const IMAGE_BASE = 'assets/images/coffee/';
   const IMAGE_EXT = '.svg';
+  const ASSET_VERSION = '12';
+  const CACHE_BUST = /^https?:$/.test(window.location.protocol) ? `?v=${ASSET_VERSION}` : '';
+  const imageUrl = (key) => `${IMAGE_BASE}${key}${IMAGE_EXT}${CACHE_BUST}`;
   const STORAGE_KEY = 'cafe-calin-v3';
   const WEATHER_KEY = 'cafe-calin-weather';
   const WEATHER_URL =
@@ -513,12 +516,12 @@
     RECIPE_KEYS.forEach((key) => {
       const img = new Image();
       img.decoding = 'async';
-      img.src = `${IMAGE_BASE}${key}${IMAGE_EXT}`;
+      img.src = imageUrl(key);
     });
   }
 
   function swapImage(key, indices) {
-    const nextSrc = `${IMAGE_BASE}${key}${IMAGE_EXT}`;
+    const nextSrc = imageUrl(key);
     const alt = altFor(indices);
     const outgoing = layers[activeLayer];
     const incoming = layers[1 - activeLayer];
@@ -1076,7 +1079,7 @@
       source = data[key];
       if (!source) throw new Error('Illustration embarquée manquante');
     } else {
-      source = `${IMAGE_BASE}${key}${IMAGE_EXT}`;
+      source = imageUrl(key);
     }
 
     let img;
@@ -1253,15 +1256,27 @@
     });
   }
 
-  function registerServiceWorker() {
-    if (!('serviceWorker' in navigator)) return;
-    if (!/^https?:$/.test(window.location.protocol)) return;
-    navigator.serviceWorker.register('sw.js', { scope: './' }).catch((error) => {
-      console.warn('Service worker non enregistré :', error);
-    });
+  function clearLegacyPwaCache() {
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker
+        .getRegistrations()
+        .then((registrations) => Promise.all(registrations.map((registration) => registration.unregister())))
+        .catch(() => {});
+    }
+    if ('caches' in window) {
+      caches
+        .keys()
+        .then((keys) =>
+          Promise.all(
+            keys.filter((key) => key.startsWith('cafe-calin-')).map((key) => caches.delete(key))
+          )
+        )
+        .catch(() => {});
+    }
   }
 
   function init() {
+    clearLegacyPwaCache();
     restore();
     phraseInput = $('#phrase');
 
@@ -1290,8 +1305,6 @@
       });
     }
 
-    if (document.readyState === 'complete') registerServiceWorker();
-    else window.addEventListener('load', registerServiceWorker, { once: true });
   }
 
   if (document.readyState === 'loading') {
