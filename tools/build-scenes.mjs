@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Génère les 12 illustrations SVG « cozy game » du Café Câlin.
+ * Génère les 16 illustrations SVG « cozy game » du Café Câlin.
  * Usage : node tools/build-scenes.mjs
  */
 import fs from 'node:fs';
@@ -31,6 +31,7 @@ const CATALOG = {
     { id: 'mint', label: 'Menthe' },
     { id: 'vanilla', label: 'Vanille' },
     { id: 'baileys', label: 'Baileys' },
+    { id: 'erable', label: "Liqueur à la crème et sirop d'érable" },
   ],
 };
 
@@ -39,6 +40,7 @@ const WORLD_BY_CREAM = {
   mint: 'noel',
   vanilla: 'vanilla',
   baileys: 'baileys',
+  erable: 'erable',
 };
 
 function sparkle(x, y, R, fill = '#FFF8EC', { rot = 0, opacity = 1, stroke = null, sw = 4 } = {}) {
@@ -294,6 +296,77 @@ function baileysBar(x, y, s = 1, rot = 0) {
 }
 
 /* --------------------------------------------------------------------------
+   Cabane à sucre : érable, sirop ambré et tire d'érable
+   -------------------------------------------------------------------------- */
+function mapleLeaf(x, y, size, rot = 0, fill = '#D9773F', { stroke = INK, sw = 6, veins = false, veinColor = '#8E3F1C', opacity = 1 } = {}) {
+  const k = size / 72;
+  const w = (v) => f(v / k);
+  const vein = veins
+    ? `<g fill="none" stroke="${veinColor}" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M 0 22 L 0 -26" stroke-width="${w(4.5)}"/>
+        <path d="M 0 8 L -22 -6 M 0 8 L 22 -6 M 0 16 L -14 14 M 0 16 L 14 14" stroke-width="${w(3.5)}"/>
+      </g>`
+    : '';
+  return `<g opacity="${opacity}" transform="translate(${f(x)} ${f(y)}) rotate(${f(rot)}) scale(${f(k, 4)})">
+    <path d="M 0 -38 L 9 -21 L 23 -28 L 20 -11 L 37 -7 L 27 6 L 35 21 L 18 17 L 11 33 L 0 23 L -11 33 L -18 17 L -35 21 L -27 6 L -37 -7 L -20 -11 L -23 -28 L -9 -21 Z" fill="${fill}" stroke="${stroke}" stroke-width="${w(sw)}" stroke-linejoin="round"/>
+    <path d="M 0 22 L 0 40" fill="none" stroke="${stroke}" stroke-width="${w(sw * 0.75)}" stroke-linecap="round"/>
+    ${vein}
+  </g>`;
+}
+
+function mapleTree(x, y, s = 1, rot = 0, crown = '#D9773F') {
+  return `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(rot)}) scale(${f(s, 4)})">
+    <rect x="-12" y="-74" width="24" height="78" rx="8" fill="#9A6542" stroke="${INK}" stroke-width="8"/>
+    <path d="M -62 -74 C -84 -102 -66 -142 -32 -142 C -28 -176 14 -194 40 -170 C 72 -178 96 -146 78 -120 C 104 -98 90 -58 58 -60 C 44 -32 4 -26 -18 -46 C -40 -30 -72 -48 -62 -74 Z" fill="${crown}" stroke="${INK}" stroke-width="9" stroke-linejoin="round"/>
+    <path d="M -32 -146 C -16 -160 12 -166 32 -158" fill="none" stroke="#FFF2D4" stroke-width="7" stroke-linecap="round" opacity=".35"/>
+    <path d="M -40 -92 C -26 -102 -8 -104 8 -98 M 24 -120 C 36 -112 44 -100 46 -88" fill="none" stroke="#8E3F1C" stroke-width="5" stroke-linecap="round" opacity=".35"/>
+  </g>`;
+}
+
+function mapleJug(x, y, s = 1, rot = 0) {
+  return `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(rot)}) scale(${f(s, 4)})">
+    <ellipse cx="0" cy="4" rx="58" ry="14" fill="rgba(60,35,25,.14)"/>
+    <path d="M -44 -132 C -78 -136 -86 -62 -46 -56" fill="none" stroke="${INK}" stroke-width="27" stroke-linecap="round"/>
+    <path d="M -44 -132 C -78 -136 -86 -62 -46 -56" fill="none" stroke="#D98B3A" stroke-width="14" stroke-linecap="round"/>
+    <path d="M -38 -168 L 38 -168 L 44 -158 L 44 -30 C 44 -12 34 -2 20 -2 L -20 -2 C -34 -2 -44 -12 -44 -30 L -44 -158 Z" fill="#C9772B" stroke="${INK}" stroke-width="9" stroke-linejoin="round"/>
+    <path d="M -30 -150 L -30 -34 C -30 -22 -24 -14 -14 -12" fill="none" stroke="#F6D59C" stroke-width="8" stroke-linecap="round" opacity=".55"/>
+    <rect x="-26" y="-188" width="52" height="28" rx="9" fill="#8E4F1D" stroke="${INK}" stroke-width="8"/>
+    <path d="M -38 -168 L 38 -168" stroke="${INK}" stroke-width="9" stroke-linecap="round"/>
+    <rect x="-32" y="-132" width="64" height="80" rx="10" fill="#FFF7E6" stroke="${INK}" stroke-width="7"/>
+    <rect x="-24" y="-124" width="48" height="64" rx="7" fill="none" stroke="#C9772B" stroke-width="4"/>
+    ${mapleLeaf(0, -94, 34, 0, '#D9773F', { sw: 5 })}
+    <path d="M -12 -64 L 12 -64" stroke="#B5651D" stroke-width="5" stroke-linecap="round"/>
+  </g>`;
+}
+
+function sugarShack(x, y, s = 1, rot = 0) {
+  return `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(rot)}) scale(${f(s, 4)})">
+    <rect x="38" y="-176" width="26" height="56" rx="6" fill="#8E5A3C" stroke="${INK}" stroke-width="8"/>
+    <path d="M 32 -176 C 28 -196 42 -206 48 -222 C 60 -202 68 -190 58 -176 Z" fill="#FFF7EA" stroke="${INK}" stroke-width="6" stroke-linejoin="round" opacity=".9"/>
+    <path d="M -100 -108 L 0 -168 L 100 -108 Z" fill="#C46A3A" stroke="${INK}" stroke-width="9" stroke-linejoin="round"/>
+    <path d="M -52 -124 L -20 -144" fill="none" stroke="#FFF4DC" stroke-width="6" stroke-linecap="round" opacity=".4"/>
+    <rect x="-76" y="-108" width="152" height="108" rx="10" fill="#E8B57C" stroke="${INK}" stroke-width="9"/>
+    <path d="M -76 -78 L 76 -78 M -76 -50 L 76 -50" stroke="#B77B47" stroke-width="6" opacity=".55"/>
+    <rect x="-48" y="-52" width="46" height="52" rx="5" fill="#8E4F1D" stroke="${INK}" stroke-width="8"/>
+    <rect x="18" y="-62" width="44" height="34" rx="6" fill="#FFF1CC" stroke="${INK}" stroke-width="7"/>
+    <path d="M 40 -62 L 40 -28 M 18 -45 L 62 -45" stroke="${INK}" stroke-width="5"/>
+    <rect x="-72" y="-120" width="144" height="20" rx="8" fill="#7A4524" stroke="${INK}" stroke-width="8"/>
+    <circle cx="0" cy="-184" r="25" fill="#FFF7E6" stroke="${INK}" stroke-width="8"/>
+    ${mapleLeaf(0, -184, 38, 0, '#D9773F', { sw: 4.5 })}
+    ${mapleLeaf(-92, -22, 34, -28, '#C45A2C', { sw: 5 })}
+    ${mapleLeaf(95, -16, 30, 24, '#E5A23C', { sw: 5 })}
+  </g>`;
+}
+
+function mapleTaffy(x, y, s = 1, rot = 0) {
+  return `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(rot)}) scale(${f(s, 4)})">
+    <rect x="-6" y="-18" width="12" height="58" rx="6" fill="#F4DDB8" stroke="${INK}" stroke-width="6"/>
+    <path d="M 0 -86 C 26 -86 38 -62 30 -42 C 24 -27 7 -24 0 -10 C -7 -24 -24 -27 -30 -42 C -38 -62 -26 -86 0 -86 Z" fill="#C9772B" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M -12 -66 C -6 -76 6 -78 14 -72" fill="none" stroke="#F6D59C" stroke-width="6" stroke-linecap="round" opacity=".7"/>
+  </g>`;
+}
+
+/* --------------------------------------------------------------------------
    Jardin
    -------------------------------------------------------------------------- */
 function butterfly(x, y, s = 0.6, rot = 0) {
@@ -408,13 +481,22 @@ function chocolateTruffle(x, y, s = 1, rot = 0, fill = '#5E3A24') {
 function dollop(x, y, s, cream, rot = 0) {
   const mint = cream === 'mint';
   const baileys = cream === 'baileys';
-  const fill = mint ? 'url(#mintGrad)' : baileys ? 'url(#baileysGrad)' : 'url(#vanillaGrad)';
+  const erable = cream === 'erable';
+  const fill = mint
+    ? 'url(#mintGrad)'
+    : baileys
+      ? 'url(#baileysGrad)'
+      : erable
+        ? 'url(#erableGrad)'
+        : 'url(#vanillaGrad)';
   const backLeaves = mint
     ? `${leaf(-34, -20, 46, -58, '#7FB37B', { stroke: INK, sw: 6, veinColor: '#4F7C58' })}${leaf(36, -20, 42, 48, '#8FBE88', { stroke: INK, sw: 6, veinColor: '#4F7C58' })}`
     : baileys
       ? `${coffeeBean(-38, -18, 34, -28, '#6B4226')}${coffeeBean(38, -18, 32, 32, '#7A4B2A')}`
-      : vanillaFlower(-40, -18, 38, -18);
-  const speckColor = baileys ? '#6B4226' : '#8E5E3F';
+      : erable
+        ? `${mapleLeaf(-38, -20, 40, -24, '#D9773F')}${mapleLeaf(38, -20, 36, 26, '#C45A2C')}`
+        : vanillaFlower(-40, -18, 38, -18);
+  const speckColor = baileys ? '#6B4226' : erable ? '#B5651D' : '#8E5E3F';
   const specks = mint
     ? ''
     : [
@@ -428,7 +510,9 @@ function dollop(x, y, s, cream, rot = 0) {
     ? `${leaf(-26, 4, 36, -72, '#8FBE88', { stroke: INK, sw: 5.5, veinColor: '#4F7C58' })}${leaf(26, 6, 32, 62, '#7FB37B', { stroke: INK, sw: 5.5, veinColor: '#4F7C58' })}`
     : baileys
       ? `<path d="M -28 3 C -14 -3 2 7 16 1 C 24 -2 30 -1 34 -4" fill="none" stroke="#8B5A2B" stroke-width="5" stroke-linecap="round" opacity=".8"/>`
-      : '';
+      : erable
+        ? `<path d="M -28 3 C -14 -3 2 7 16 1 C 24 -2 30 -1 34 -4" fill="none" stroke="#C9772B" stroke-width="5" stroke-linecap="round" opacity=".85"/>`
+        : '';
   return `<g transform="translate(${f(x)} ${f(y)}) rotate(${rot}) scale(${f(s, 4)})">
     ${backLeaves}
     <path d="M -44 6 C -48 -10 -31 -21 -15 -18 C -7 -25 9 -25 16 -18 C 33 -21 48 -10 44 6 C 32 14 -32 14 -44 6 Z" fill="${fill}" stroke="${INK}" stroke-width="6.5" stroke-linejoin="round"/>
@@ -455,6 +539,13 @@ function garnishFront(cream) {
     return `<g>
       ${vanillaPod(306, 744, 0.86, 0)}
       ${vanillaFlower(303, 730, 46, -12)}
+    </g>`;
+  }
+  if (cream === 'erable') {
+    return `<g>
+      ${mapleLeaf(310, 742, 54, -24, '#D9773F', { sw: 5.5 })}
+      ${mapleLeaf(350, 760, 42, 30, '#C45A2C', { sw: 5.5 })}
+      ${mapleLeaf(316, 778, 34, 8, '#E5A23C', { sw: 5.5 })}
     </g>`;
   }
   return `<g>
@@ -496,6 +587,7 @@ function surfaceContents(o, cx, cy, rx, ry) {
   const highlightPath = `M ${f(cx - rx * 0.78)} ${f(cy + ry * 0.44)} C ${f(cx - rx * 0.5)} ${f(cy + ry * 0.74)} ${f(cx + rx * 0.5)} ${f(cy + ry * 0.74)} ${f(cx + rx * 0.78)} ${f(cy + ry * 0.44)}`;
   const mint = o.cream === 'mint';
   const baileys = o.cream === 'baileys';
+  const erable = o.cream === 'erable';
   const ribbon = mint
     ? `<path d="${coffeePath}" fill="none" stroke="#B4E0B6" stroke-width="21" stroke-linecap="round"/>
        <path d="${coffeePath}" fill="none" stroke="#E1F4DE" stroke-width="6" stroke-linecap="round" opacity=".9" transform="translate(0 -3)"/>`
@@ -505,11 +597,17 @@ function surfaceContents(o, cx, cy, rx, ry) {
          ${[[-82, 0.54], [-56, 0.68], [-24, 0.73], [10, 0.73], [44, 0.67], [76, 0.55], [-40, 0.6], [28, 0.61], [58, 0.5]]
            .map(([dx, dy]) => `<circle cx="${f(cx + (dx / 100) * rx)}" cy="${f(cy + dy * ry)}" r="2.8" fill="#6B4226" opacity=".8"/>`)
            .join('')}`
-      : `<path d="${coffeePath}" fill="none" stroke="#FFF0D5" stroke-width="21" stroke-linecap="round"/>
-         <path d="${highlightPath}" fill="none" stroke="#FFFBEF" stroke-width="6" stroke-linecap="round" opacity=".9"/>
-         ${[[-86, 0.52], [-62, 0.66], [-30, 0.72], [6, 0.74], [40, 0.7], [72, 0.6], [92, 0.46], [-50, 0.58], [24, 0.62], [58, 0.52]]
-           .map(([dx, dy]) => `<circle cx="${f(cx + (dx / 100) * rx)}" cy="${f(cy + dy * ry)}" r="2.8" fill="#8E5E3F" opacity=".8"/>`)
-           .join('')}`;
+      : erable
+        ? `<path d="${coffeePath}" fill="none" stroke="#C9772B" stroke-width="21" stroke-linecap="round"/>
+           <path d="${coffeePath}" fill="none" stroke="#F6C97B" stroke-width="6" stroke-linecap="round" opacity=".9" transform="translate(0 -3)"/>
+           ${[[-82, 0.54], [-56, 0.68], [-24, 0.73], [10, 0.73], [44, 0.67], [76, 0.55], [-40, 0.6], [28, 0.61], [58, 0.5]]
+             .map(([dx, dy]) => `<circle cx="${f(cx + (dx / 100) * rx)}" cy="${f(cy + dy * ry)}" r="2.8" fill="#B5651D" opacity=".8"/>`)
+             .join('')}`
+        : `<path d="${coffeePath}" fill="none" stroke="#FFF0D5" stroke-width="21" stroke-linecap="round"/>
+           <path d="${highlightPath}" fill="none" stroke="#FFFBEF" stroke-width="6" stroke-linecap="round" opacity=".9"/>
+           ${[[-86, 0.52], [-62, 0.66], [-30, 0.72], [6, 0.74], [40, 0.7], [72, 0.6], [92, 0.46], [-50, 0.58], [24, 0.62], [58, 0.52]]
+             .map(([dx, dy]) => `<circle cx="${f(cx + (dx / 100) * rx)}" cy="${f(cy + dy * ry)}" r="2.8" fill="#8E5E3F" opacity=".8"/>`)
+             .join('')}`;
 
   const art =
     o.art === 'heart'
@@ -530,8 +628,9 @@ function surfaceContents(o, cx, cy, rx, ry) {
 function heroHot(o) {
   const isVanilla = o.world === 'vanilla';
   const isBaileys = o.world === 'baileys';
-  const ring = isBaileys ? '#B47A43' : isVanilla ? '#D9A45E' : '#D9574F';
-  const handleInner = isBaileys ? '#EBD2AE' : isVanilla ? '#EFD1A4' : '#CDE7D9';
+  const isErable = o.world === 'erable';
+  const ring = isErable ? '#B5651D' : isBaileys ? '#B47A43' : isVanilla ? '#D9A45E' : '#D9574F';
+  const handleInner = isErable ? '#F0D2A4' : isBaileys ? '#EBD2AE' : isVanilla ? '#EFD1A4' : '#CDE7D9';
   return `
     <!-- ombre, soucoupe -->
     <ellipse cx="500" cy="746" rx="236" ry="52" fill="rgba(66,32,20,.16)"/>
@@ -565,7 +664,8 @@ function iceCube(x, y, size, rot) {
 function heroIced(o) {
   const isVanilla = o.world === 'vanilla';
   const isBaileys = o.world === 'baileys';
-  const coasterFill = isBaileys ? '#7C4E2E' : isVanilla ? '#EBC38E' : '#3F7A60';
+  const isErable = o.world === 'erable';
+  const coasterFill = isErable ? '#B5651D' : isBaileys ? '#7C4E2E' : isVanilla ? '#EBC38E' : '#3F7A60';
   const ring = '#FFF8EA';
   return `
     <ellipse cx="500" cy="758" rx="214" ry="46" fill="rgba(66,32,20,.16)"/>
@@ -798,11 +898,75 @@ function baileysWorld(o) {
 }
 
 /* --------------------------------------------------------------------------
+   Décor : Cabane à sucre (érablière, sirop ambré et tire d'érable)
+   -------------------------------------------------------------------------- */
+function erableWorld(o) {
+  const skirt = 'M 62 694 C 56 760 64 818 52 852 C 84 894 136 896 166 858 C 202 902 258 904 286 862 C 322 908 382 908 412 864 C 448 912 512 912 544 864 C 578 908 640 908 668 862 C 704 904 762 902 796 858 C 830 898 888 894 948 850 C 936 810 944 752 938 694 Z';
+  return `
+    <rect width="1000" height="1000" fill="url(#skyGrad)"/>
+
+    <!-- guirlande lumineuse ambrée -->
+    ${lightString(-10, 58, 245, 188, 500, 96, 6, ['#D9773F', '#FFF4DC', '#E5A23C', '#FFF4DC', '#C45A2C', '#E5A23C'])}
+    ${lightString(500, 96, 760, 188, 1010, 56, 6, ['#E5A23C', '#FFF4DC', '#D9773F', '#FFF4DC', '#C45A2C', '#E5A23C'])}
+
+    <!-- feuilles d'érable dans le ciel -->
+    ${mapleLeaf(108, 252, 34, -24, '#D9773F', { opacity: 0.95 })}
+    ${mapleLeaf(330, 214, 24, 18, '#E5A23C', { opacity: 0.9 })}
+    ${mapleLeaf(604, 226, 28, -12, '#C45A2C', { opacity: 0.92 })}
+    ${mapleLeaf(938, 240, 32, 28, '#D9773F', { opacity: 0.92 })}
+    ${sparkle(458, 166, 13, '#FFF7E8')}
+    ${dot(456, 278, 4, '#FFF7E8', 0.8)}
+    ${dot(842, 332, 4, '#FFF7E8', 0.8)}
+
+    <!-- collines ambre et or -->
+    <path d="M -30 522 C 110 412 285 405 432 482 C 560 405 730 388 862 452 C 930 426 990 448 1030 492 L 1030 1030 L -30 1030 Z" fill="#F0CD95" stroke="${INK}" stroke-width="9" stroke-linejoin="round"/>
+    <path d="M 568 574 C 664 468 834 436 1030 496 L 1030 680 L 540 680 Z" fill="#E3B273" stroke="${INK}" stroke-width="9" stroke-linejoin="round"/>
+    <path d="M -30 606 C 96 506 280 500 452 568 L 452 680 L -30 680 Z" fill="#F7E1BC" stroke="${INK}" stroke-width="9" stroke-linejoin="round"/>
+
+    <!-- érables et cabane à sucre -->
+    ${mapleTree(78, 604, 0.8, -3, '#D9773F')}
+    ${mapleTree(296, 612, 0.6, 3, '#E5A23C')}
+    ${sugarShack(188, 524, 0.84, -2)}
+
+    <!-- cruche de sirop d'érable -->
+    ${mapleJug(858, 646, 1.04, 4)}
+    ${mapleLeaf(762, 628, 44, -28, '#C45A2C', { sw: 5.5 })}
+    ${mapleLeaf(804, 660, 36, 34, '#E5A23C', { sw: 5.5 })}
+
+    <!-- nappe ambre et crème -->
+    <path d="${skirt}" fill="url(#skirtGrad)" stroke="${INK}" stroke-width="10" stroke-linejoin="round"/>
+    <path d="${skirt}" fill="url(#dotsPattern)" opacity=".8"/>
+    <path d="${skirt}" fill="none" stroke="${INK}" stroke-width="10" stroke-linejoin="round"/>
+    <ellipse cx="500" cy="690" rx="440" ry="162" fill="#FFF8EC"/>
+    <ellipse cx="500" cy="690" rx="440" ry="162" fill="url(#clothPattern)"/>
+    <ellipse cx="500" cy="690" rx="440" ry="162" fill="none" stroke="${INK}" stroke-width="10"/>
+    <path d="M 132 640 C 250 576 390 550 540 550" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" opacity=".6"/>
+
+    <!-- héros -->
+    ${o.temp === 'hot' ? heroHot(o) : heroIced(o)}
+
+    <!-- assiette de tire d'érable -->
+    <ellipse cx="812" cy="770" rx="82" ry="24" fill="rgba(60,35,25,.12)"/>
+    <ellipse cx="812" cy="762" rx="82" ry="24" fill="#FFFBF3" stroke="${INK}" stroke-width="8"/>
+    <ellipse cx="812" cy="762" rx="57" ry="14" fill="none" stroke="rgba(74,44,33,.18)" stroke-width="4"/>
+    ${mapleLeaf(812, 742, 36, 18, '#E5A23C', { sw: 5 })}
+    ${mapleTaffy(792, 750, 0.78, -12)}
+    ${mapleTaffy(842, 756, 0.7, 10)}
+
+    <!-- éclats de sucre d'érable -->
+    ${dot(285, 806, 5, '#C9772B', 0.85)}
+    ${dot(662, 812, 4.5, '#E5A23C', 0.9)}
+    ${dot(610, 790, 4, '#B5651D', 0.8)}
+  `;
+}
+
+/* --------------------------------------------------------------------------
    Définitions & assemblage
    -------------------------------------------------------------------------- */
 function defs(o) {
   const isVanilla = o.world === 'vanilla';
   const isBaileys = o.world === 'baileys';
+  const isErable = o.world === 'erable';
   const surfaceEllipse =
     o.temp === 'hot'
       ? '<ellipse cx="500" cy="473" rx="131" ry="47"/>'
@@ -816,20 +980,24 @@ function defs(o) {
   return `<defs>
     <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
       ${
-        isBaileys
-          ? '<stop offset="0" stop-color="#FBEBD5"/><stop offset=".55" stop-color="#F0CFA3"/><stop offset="1" stop-color="#D8A672"/>'
-          : isVanilla
-            ? '<stop offset="0" stop-color="#FFF5DF"/><stop offset=".55" stop-color="#FBE6C4"/><stop offset="1" stop-color="#F7D9AE"/>'
-            : '<stop offset="0" stop-color="#E9F4EF"/><stop offset=".55" stop-color="#F5F0E9"/><stop offset="1" stop-color="#F8E5DF"/>'
+        isErable
+          ? '<stop offset="0" stop-color="#FFF6E6"/><stop offset=".55" stop-color="#FBE3BD"/><stop offset="1" stop-color="#F0C487"/>'
+          : isBaileys
+            ? '<stop offset="0" stop-color="#FBEBD5"/><stop offset=".55" stop-color="#F0CFA3"/><stop offset="1" stop-color="#D8A672"/>'
+            : isVanilla
+              ? '<stop offset="0" stop-color="#FFF5DF"/><stop offset=".55" stop-color="#FBE6C4"/><stop offset="1" stop-color="#F7D9AE"/>'
+              : '<stop offset="0" stop-color="#E9F4EF"/><stop offset=".55" stop-color="#F5F0E9"/><stop offset="1" stop-color="#F8E5DF"/>'
       }
     </linearGradient>
     <linearGradient id="cupGrad" x1="0" y1="0" x2="0" y2="1">
       ${
-        isBaileys
-          ? '<stop offset="0" stop-color="#FFFBF2"/><stop offset="1" stop-color="#EBD3B0"/>'
-          : isVanilla
-            ? '<stop offset="0" stop-color="#FFFCF5"/><stop offset="1" stop-color="#F4DDB8"/>'
-            : '<stop offset="0" stop-color="#FFFCF6"/><stop offset="1" stop-color="#DDEFE4"/>'
+        isErable
+          ? '<stop offset="0" stop-color="#FFFCF4"/><stop offset="1" stop-color="#F3D8A8"/>'
+          : isBaileys
+            ? '<stop offset="0" stop-color="#FFFBF2"/><stop offset="1" stop-color="#EBD3B0"/>'
+            : isVanilla
+              ? '<stop offset="0" stop-color="#FFFCF5"/><stop offset="1" stop-color="#F4DDB8"/>'
+              : '<stop offset="0" stop-color="#FFFCF6"/><stop offset="1" stop-color="#DDEFE4"/>'
       }
     </linearGradient>
     <linearGradient id="foamGrad" x1="0" y1="0" x2="0" y2="1">
@@ -850,8 +1018,11 @@ function defs(o) {
     <linearGradient id="baileysGrad" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#FFF3DC"/><stop offset="1" stop-color="#DDB27C"/>
     </linearGradient>
+    <linearGradient id="erableGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF8E4"/><stop offset="1" stop-color="#E7B36A"/>
+    </linearGradient>
     <linearGradient id="skirtGrad" x1="0" y1="0" x2="0" y2="1">
-      ${isBaileys ? '<stop offset="0" stop-color="#9A6A3F"/><stop offset="1" stop-color="#6B4226"/>' : isVanilla ? '<stop offset="0" stop-color="#F7E2BC"/><stop offset="1" stop-color="#EAC28A"/>' : '<stop offset="0" stop-color="#4B866A"/><stop offset="1" stop-color="#2F6A50"/>'}
+      ${isErable ? '<stop offset="0" stop-color="#C47A35"/><stop offset="1" stop-color="#8E4F1D"/>' : isBaileys ? '<stop offset="0" stop-color="#9A6A3F"/><stop offset="1" stop-color="#6B4226"/>' : isVanilla ? '<stop offset="0" stop-color="#F7E2BC"/><stop offset="1" stop-color="#EAC28A"/>' : '<stop offset="0" stop-color="#4B866A"/><stop offset="1" stop-color="#2F6A50"/>'}
     </linearGradient>
     <linearGradient id="woodGrad" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#F1CD9F"/><stop offset="1" stop-color="#DDAE7D"/>
@@ -863,10 +1034,10 @@ function defs(o) {
       <stop offset="0" stop-color="#B9DBD6"/><stop offset="1" stop-color="#93C0BB"/>
     </linearGradient>
     <pattern id="strawStripe" width="32" height="32" patternUnits="userSpaceOnUse" patternTransform="rotate(24)">
-      <rect width="32" height="32" fill="#FFF8F0"/><rect width="16" height="32" fill="${isBaileys ? '#8B5A2B' : isVanilla ? '#D9A35B' : '#D9574F'}"/>
+      <rect width="32" height="32" fill="#FFF8F0"/><rect width="16" height="32" fill="${isErable ? '#B5651D' : isBaileys ? '#8B5A2B' : isVanilla ? '#D9A35B' : '#D9574F'}"/>
     </pattern>
     <pattern id="clothPattern" width="76" height="76" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)">
-      <rect width="38" height="76" fill="${isBaileys ? '#B27B4A' : isVanilla ? '#DA9E5F' : '#D96B63'}" opacity=".14"/><rect width="76" height="38" fill="${isBaileys ? '#B27B4A' : isVanilla ? '#DA9E5F' : '#D96B63'}" opacity=".14"/>
+      <rect width="38" height="76" fill="${isErable ? '#C97B2B' : isBaileys ? '#B27B4A' : isVanilla ? '#DA9E5F' : '#D96B63'}" opacity=".14"/><rect width="76" height="38" fill="${isErable ? '#C97B2B' : isBaileys ? '#B27B4A' : isVanilla ? '#DA9E5F' : '#D96B63'}" opacity=".14"/>
     </pattern>
     <pattern id="caneRed" width="46" height="46" patternUnits="userSpaceOnUse" patternTransform="rotate(34)">
       <rect width="46" height="46" fill="#FFF8F0"/><rect width="23" height="46" fill="#DD5A52"/>
@@ -888,6 +1059,7 @@ function buildScene(o) {
     noel: 'dans un décor de Noël',
     vanilla: 'dans une maison vanille',
     baileys: 'dans un bar à Baileys',
+    erable: 'dans une cabane à sucre',
   };
   const labels = {
     temp: CATALOG.temp.find((item) => item.id === o.temp).label.toLowerCase(),
@@ -896,7 +1068,14 @@ function buildScene(o) {
     world: worldLabels[o.world],
   };
   const title = `Café ${labels.temp} au dessin ${labels.art}, saveur ${labels.cream}, ${labels.world}`;
-  const inner = o.world === 'vanilla' ? vanillaWorld(o) : o.world === 'baileys' ? baileysWorld(o) : noelWorld(o);
+  const inner =
+    o.world === 'vanilla'
+      ? vanillaWorld(o)
+      : o.world === 'baileys'
+        ? baileysWorld(o)
+        : o.world === 'erable'
+          ? erableWorld(o)
+          : noelWorld(o);
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000" role="img" aria-labelledby="sceneTitle">
   <title id="sceneTitle">${title}</title>
 ${defs(o)}
@@ -906,7 +1085,7 @@ ${inner}
 }
 
 /* --------------------------------------------------------------------------
-   Génération des 12 scènes (l'univers découle de la saveur)
+   Génération des 16 scènes (l'univers découle de la saveur)
    -------------------------------------------------------------------------- */
 if (fs.existsSync(OUT_DIR)) {
   for (const file of fs.readdirSync(OUT_DIR)) {

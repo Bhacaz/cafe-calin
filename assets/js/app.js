@@ -25,6 +25,7 @@
       { id: 'mint', label: 'Canne de bonbons à la menthe de Noël' },
       { id: 'vanilla', label: 'Vanille' },
       { id: 'baileys', label: 'Baileys' },
+      { id: 'erable', label: "Liqueur à la crème et sirop d'érable" },
     ],
   };
 
@@ -33,6 +34,7 @@
     mint: { id: 'noel', label: 'Noël menthe & canne de bonbons' },
     vanilla: { id: 'vanilla', label: 'Maison vanille' },
     baileys: { id: 'baileys', label: 'Bar à Baileys' },
+    erable: { id: 'erable', label: 'Cabane à sucre' },
   };
 
   const RECIPE_NAMES = {
@@ -48,6 +50,10 @@
     'hot-leaf-baileys': 'Feuille café',
     'iced-heart-baileys': 'Cœur glacé Baileys',
     'iced-leaf-baileys': 'Rosée irlandaise',
+    'hot-heart-erable': "Cœur d'érable",
+    'hot-leaf-erable': "Feuille d'érable",
+    'iced-heart-erable': "Cœur glacé d'érable",
+    'iced-leaf-erable': "Rosée d'érable",
   };
 
   const RECIPE_KEYS = Object.keys(RECIPE_NAMES);
@@ -114,12 +120,14 @@
         mint: 'une canne de bonbons à la menthe de Noël',
         vanilla: 'une saveur vanille',
         baileys: 'une touche de Baileys',
+        erable: "une liqueur à la crème et sirop d'érable",
       }[cream] || 'une saveur vanille';
     const worldText =
       {
         noel: 'dans un décor de Noël',
         vanilla: 'dans une maison vanille',
         baileys: 'dans un bar à Baileys',
+        erable: 'dans une cabane à sucre',
       }[world] || 'dans un décor de Noël';
     return `Illustration d'un café ${tempText} avec ${artText} sur la mousse, ${creamText}, ${worldText}.`;
   }
@@ -554,6 +562,7 @@
     mint: { color: '#F2F7F3', accent: '#2F6B52' },
     vanilla: { color: '#FBF4E9', accent: '#B27A3E' },
     baileys: { color: '#F7EEE3', accent: '#8B5A2B' },
+    erable: { color: '#FBF1DF', accent: '#A8561F' },
   };
 
   function applyTheme(theme) {

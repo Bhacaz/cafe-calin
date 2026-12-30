@@ -3,7 +3,7 @@
    Coque de l'application mise en cache pour un fonctionnement hors ligne.
    Penser à incrémenter CACHE_VERSION à chaque déploiement de contenu.
    ========================================================================== */
-const CACHE_VERSION = 'v6';
+const CACHE_VERSION = 'v7';
 const CACHE_NAME = `cafe-calin-${CACHE_VERSION}`;
 
 const INDEX_URL = new URL('./index.html', self.location.href).href;
@@ -23,15 +23,19 @@ const APP_SHELL = [
   './assets/images/coffee/hot-heart-mint.svg',
   './assets/images/coffee/hot-heart-vanilla.svg',
   './assets/images/coffee/hot-heart-baileys.svg',
+  './assets/images/coffee/hot-heart-erable.svg',
   './assets/images/coffee/hot-leaf-mint.svg',
   './assets/images/coffee/hot-leaf-vanilla.svg',
   './assets/images/coffee/hot-leaf-baileys.svg',
+  './assets/images/coffee/hot-leaf-erable.svg',
   './assets/images/coffee/iced-heart-mint.svg',
   './assets/images/coffee/iced-heart-vanilla.svg',
   './assets/images/coffee/iced-heart-baileys.svg',
+  './assets/images/coffee/iced-heart-erable.svg',
   './assets/images/coffee/iced-leaf-mint.svg',
   './assets/images/coffee/iced-leaf-vanilla.svg',
   './assets/images/coffee/iced-leaf-baileys.svg',
+  './assets/images/coffee/iced-leaf-erable.svg',
 ];
 
 const PRECACHE_URLS = APP_SHELL.map((path) => new URL(path, self.location.href).href);

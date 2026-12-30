@@ -80,6 +80,21 @@ html[data-theme="baileys"] {
   --accent-deep: #6E4520;
 }
 
+/* Thème Érable : liqueur à la crème, sirop ambré et cabane à sucre */
+html[data-theme="erable"] {
+  --bg: #FBF1DF;
+  --bg-top: #FDF7EC;
+  --bg-bottom: #F6E7D0;
+  --surface: #FFFBF3;
+  --soft: #F1E0C5;
+  --wheels-bg: rgba(255, 251, 243, 0.8);
+  --wash-1: rgba(246, 199, 131, 0.75);
+  --wash-2: rgba(214, 122, 76, 0.42);
+  --accent: #A8561F;
+  --accent-rgb: 168, 86, 31;
+  --accent-deep: #853F14;
+}
+
 /* ---------- Base ---------- */
 *,
 *::before,

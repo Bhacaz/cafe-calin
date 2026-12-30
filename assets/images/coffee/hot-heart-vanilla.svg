@@ -25,6 +25,9 @@
     <linearGradient id="baileysGrad" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#FFF3DC"/><stop offset="1" stop-color="#DDB27C"/>
     </linearGradient>
+    <linearGradient id="erableGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF8E4"/><stop offset="1" stop-color="#E7B36A"/>
+    </linearGradient>
     <linearGradient id="skirtGrad" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#F7E2BC"/><stop offset="1" stop-color="#EAC28A"/>
     </linearGradient>
@@ -192,8 +195,8 @@
     <g clip-path="url(#surfaceClip)">
     <path d="M 397.82 468.3 C 434.5 443.86 513.1 439.16 573.36 452.32" fill="none" stroke="#F7E5CF" stroke-width="10" stroke-linecap="round" opacity=".45"/>
     <path d="M 382.1 492.74 C 418.78 513.42 581.22 513.42 617.9 492.74" fill="none" stroke="#FFF0D5" stroke-width="21" stroke-linecap="round"/>
-         <path d="M 397.82 493.68 C 434.5 507.78 565.5 507.78 602.18 493.68" fill="none" stroke="#FFFBEF" stroke-width="6" stroke-linecap="round" opacity=".9"/>
-         <circle cx="387.34" cy="497.44" r="2.8" fill="#8E5E3F" opacity=".8"/><circle cx="418.78" cy="504.02" r="2.8" fill="#8E5E3F" opacity=".8"/><circle cx="460.7" cy="506.84" r="2.8" fill="#8E5E3F" opacity=".8"/><circle cx="507.86" cy="507.78" r="2.8" fill="#8E5E3F" opacity=".8"/><circle cx="552.4" cy="505.9" r="2.8" fill="#8E5E3F" opacity=".8"/><circle cx="594.32" cy="501.2" r="2.8" fill="#8E5E3F" opacity=".8"/><circle cx="620.52" cy="494.62" r="2.8" fill="#8E5E3F" opacity=".8"/><circle cx="434.5" cy="500.26" r="2.8" fill="#8E5E3F" opacity=".8"/><circle cx="531.44" cy="502.14" r="2.8" fill="#8E5E3F" opacity=".8"/><circle cx="575.98" cy="497.44" r="2.8" fill="#8E5E3F" opacity=".8"/>
+           <path d="M 397.82 493.68 C 434.5 507.78 565.5 507.78 602.18 493.68" fill="none" stroke="#FFFBEF" stroke-width="6" stroke-linecap="round" opacity=".9"/>
+           <circle cx="387.34" cy="497.44" r="2.8" fill="#8E5E3F" opacity=".8"/><circle cx="418.78" cy="504.02" r="2.8" fill="#8E5E3F" opacity=".8"/><circle cx="460.7" cy="506.84" r="2.8" fill="#8E5E3F" opacity=".8"/><circle cx="507.86" cy="507.78" r="2.8" fill="#8E5E3F" opacity=".8"/><circle cx="552.4" cy="505.9" r="2.8" fill="#8E5E3F" opacity=".8"/><circle cx="594.32" cy="501.2" r="2.8" fill="#8E5E3F" opacity=".8"/><circle cx="620.52" cy="494.62" r="2.8" fill="#8E5E3F" opacity=".8"/><circle cx="434.5" cy="500.26" r="2.8" fill="#8E5E3F" opacity=".8"/><circle cx="531.44" cy="502.14" r="2.8" fill="#8E5E3F" opacity=".8"/><circle cx="575.98" cy="497.44" r="2.8" fill="#8E5E3F" opacity=".8"/>
     <path d="M 0 10 C -2.4 7.2 -12 2 -12 -4 C -12 -8.4 -8.8 -11 -5.2 -11 C -2.6 -11 -0.8 -9.6 0 -7.8 C 0.8 -9.6 2.6 -11 5.2 -11 C 8.8 -11 12 -8.4 12 -4 C 12 2 2.4 7.2 0 10 Z" fill="rgba(105,60,35,.28)" opacity="1" transform="translate(501 478) rotate(-4) scale(3.92)"/>
          <path d="M 0 10 C -2.4 7.2 -12 2 -12 -4 C -12 -8.4 -8.8 -11 -5.2 -11 C -2.6 -11 -0.8 -9.6 0 -7.8 C 0.8 -9.6 2.6 -11 5.2 -11 C 8.8 -11 12 -8.4 12 -4 C 12 2 2.4 7.2 0 10 Z" fill="#FFFBF4" stroke="#8C583A" stroke-width="1.28" stroke-linejoin="round" opacity="1" transform="translate(500 473) rotate(-4) scale(3.92)"/>
     <circle cx="434" cy="451" r="4.5" fill="#FFF6E6" opacity="0.7"/>

@@ -20,7 +20,7 @@ Page statique et minimaliste pour composer un café avec trois roulettes, voir l
 ## Utilisation
 
 1. Faire tourner les roulettes : glisser, molette, flèches, clavier (↑ / ↓) ou clic sur l'option voisine. Le bouton « Au hasard » tire une combinaison.
-2. L'illustration, le nom de la recette et le thème de la page se mettent à jour en direct (12 combinaisons : chaud/glacé × cœur/feuille × canne de bonbons à la menthe de Noël/vanille/Baileys). L'univers suit la roulette **Saveurs** : **Canne de bonbons à la menthe de Noël → Noël menthe & canne de bonbons** (thème vert sapin et rose peppermint, sapins enneigés, guirlande et candy canes), **Vanille → Maison vanille** (thème crème et caramel, orchidées et macarons), **Baileys → Bar à Baileys** (thème café et chocolat, bouteille de Baileys, grains de café et truffes).
+2. L'illustration, le nom de la recette et le thème de la page se mettent à jour en direct (16 combinaisons : chaud/glacé × cœur/feuille × canne de bonbons à la menthe de Noël/vanille/Baileys/liqueur à la crème et sirop d'érable). L'univers suit la roulette **Saveurs** : **Canne de bonbons à la menthe de Noël → Noël menthe & canne de bonbons** (thème vert sapin et rose peppermint, sapins enneigés, guirlande et candy canes), **Vanille → Maison vanille** (thème crème et caramel, orchidées et macarons), **Baileys → Bar à Baileys** (thème café et chocolat, bouteille de Baileys, grains de café et truffes), **Liqueur à la crème et sirop d'érable → Cabane à sucre** (thème ambre et érable, cabane à sucre, érables, cruche de sirop et tire d'érable).
 3. Écrire un mot avec amour (140 caractères max) : le bouton « Demander avec amour » se débloque. Le message est effacé automatiquement après un partage (ou un téléchargement) réussi ; le bouton « Effacer » dans le champ permet aussi de le vider à la main.
 4. Appuyer sur « Demander avec amour » :
    - sur téléphone avec partage de fichiers pris en charge, la feuille de partage native s'ouvre avec la carte en JPEG (1080 × 1350) ;
@@ -43,23 +43,23 @@ cafe-calin/
 │   ├── coffee-data.js          Illustrations embarquées (généré, pour file://)
 │   ├── icons/                  Icônes PWA (192, 512, maskable, Apple)
 │   ├── fonts/                  Polices source (Fraunces, DM Sans)
-│   └── images/coffee/          12 illustrations SVG « cozy game »
+│   └── images/coffee/          16 illustrations SVG « cozy game »
 └── tools/
-    └── build-scenes.mjs        Générateur des 12 illustrations SVG
+    └── build-scenes.mjs        Générateur des 16 illustrations SVG
 ```
 
 ## Personnaliser
 
 - **Textes visibles** : `index.html` (titre, placeholder, Bouton « Demander avec amour », modale).
 - **Noms des recettes** : objet `RECIPE_NAMES` dans `assets/js/app.js`.
-- **Couleurs et espacements** : variables `:root` (thème Canne de bonbons à la menthe de Noël), `html[data-theme="vanilla"]` (thème Vanille) et `html[data-theme="baileys"]` (thème Baileys) en haut de `assets/css/styles.css`.
+- **Couleurs et espacements** : variables `:root` (thème Canne de bonbons à la menthe de Noël), `html[data-theme="vanilla"]` (thème Vanille), `html[data-theme="baileys"]` (thème Baileys) et `html[data-theme="erable"]` (thème Érable) en haut de `assets/css/styles.css`.
 - **Illustrations** : modifier `tools/build-scenes.mjs` puis relancer :
 
   ```bash
   node tools/build-scenes.mjs
   ```
 
-  La commande régénère les 12 SVG dans `assets/images/coffee/` ainsi que `assets/coffee-data.js` (nécessaire pour la carte de partage quand la page est ouverte en `file://`).
+  La commande régénère les 16 SVG dans `assets/images/coffee/` ainsi que `assets/coffee-data.js` (nécessaire pour la carte de partage quand la page est ouverte en `file://`).
 
 - **Carte partagée** : constante `CARD` et fonction `drawShareCard` dans `assets/js/app.js` (format 1080 × 1350, JPEG).
 - **Mise à jour hors ligne** : après une modification des fichiers mis en cache, incrémenter `CACHE_VERSION` dans `sw.js` (et la liste `APP_SHELL` si des fichiers sont ajoutés).
