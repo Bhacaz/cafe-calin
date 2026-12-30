@@ -562,7 +562,7 @@
     mint: { color: '#F2F7F3', accent: '#2F6B52' },
     vanilla: { color: '#FBF4E9', accent: '#B27A3E' },
     baileys: { color: '#F7EEE3', accent: '#8B5A2B' },
-    erable: { color: '#FBF1DF', accent: '#A8561F' },
+    erable: { color: '#FCEFE4', accent: '#C24A1C' },
   };
 
   function applyTheme(theme) {

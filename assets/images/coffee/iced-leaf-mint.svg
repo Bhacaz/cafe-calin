@@ -26,7 +26,7 @@
       <stop offset="0" stop-color="#FFF3DC"/><stop offset="1" stop-color="#DDB27C"/>
     </linearGradient>
     <linearGradient id="erableGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#FFF8E4"/><stop offset="1" stop-color="#E7B36A"/>
+      <stop offset="0" stop-color="#FFF3E6"/><stop offset="1" stop-color="#EE9B66"/>
     </linearGradient>
     <linearGradient id="skirtGrad" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#4B866A"/><stop offset="1" stop-color="#2F6A50"/>

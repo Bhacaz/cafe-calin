@@ -3,7 +3,7 @@
    Coque de l'application mise en cache pour un fonctionnement hors ligne.
    Penser à incrémenter CACHE_VERSION à chaque déploiement de contenu.
    ========================================================================== */
-const CACHE_VERSION = 'v7';
+const CACHE_VERSION = 'v8';
 const CACHE_NAME = `cafe-calin-${CACHE_VERSION}`;
 
 const INDEX_URL = new URL('./index.html', self.location.href).href;
