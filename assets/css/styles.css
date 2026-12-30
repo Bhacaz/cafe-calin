@@ -82,17 +82,17 @@ html[data-theme="baileys"] {
 
 /* Thème Érable : liqueur à la crème, rouge carotte et cabane à sucre */
 html[data-theme="erable"] {
-  --bg: #FCEFE4;
-  --bg-top: #FFF7F0;
-  --bg-bottom: #F8E0CE;
-  --surface: #FFF9F4;
-  --soft: #F5D9C3;
-  --wheels-bg: rgba(255, 249, 244, 0.8);
-  --wash-1: rgba(244, 165, 113, 0.78);
-  --wash-2: rgba(214, 91, 58, 0.44);
-  --accent: #C24A1C;
-  --accent-rgb: 194, 74, 28;
-  --accent-deep: #9B3612;
+  --bg: #FBEAE0;
+  --bg-top: #FEF4EC;
+  --bg-bottom: #F7DDCB;
+  --surface: #FFF9F5;
+  --soft: #F4D6C0;
+  --wheels-bg: rgba(255, 249, 245, 0.82);
+  --wash-1: rgba(242, 148, 100, 0.75);
+  --wash-2: rgba(208, 85, 52, 0.48);
+  --accent: #D45524;
+  --accent-rgb: 212, 85, 36;
+  --accent-deep: #AE3D15;
 }
 
 /* ---------- Base ---------- */
